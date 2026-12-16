@@ -38,9 +38,13 @@ class ProductDetailsDialog extends StatelessWidget {
             children: <Widget>[
               FaIcon(iconForCategory(product.category), color: scheme.primary),
               SizedBox(width: 8.w),
-              Text(
-                '${product.brand.arabicLabel} (${product.brand.latinLabel})',
-                style: textTheme.titleMedium,
+              Expanded(
+                child: Text(
+                  '${product.brand.arabicLabel} (${product.brand.latinLabel})',
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  style: textTheme.titleMedium,
+                ),
               ),
             ],
           ),
