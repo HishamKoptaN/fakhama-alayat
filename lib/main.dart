@@ -1,0 +1,51 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'config/app_theme.dart';
+import 'config/store_config.dart';
+import 'features/home/present/views/home_view.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  final view = WidgetsBinding.instance.platformDispatcher.views.first;
+  final Size logicalSize = view.physicalSize / view.devicePixelRatio;
+  runApp(FakhamaAlayatApp(designSize: designSizeFor(logicalSize)));
+}
+
+// مقاس تصميم ScreenUtil حسب عرض الشاشة حتى لا تتضخم الخطوط على الشاشات الواسعة.
+Size designSizeFor(Size logicalSize) {
+  if (logicalSize.width >= 1024) {
+    return const Size(1280, 800);
+  }
+  if (logicalSize.width >= 600) {
+    return const Size(800, 600);
+  }
+  return const Size(390, 844);
+}
+
+class FakhamaAlayatApp extends StatelessWidget {
+  const FakhamaAlayatApp({super.key, this.designSize = const Size(390, 844)});
+
+  final Size designSize;
+
+  @override
+  Widget build(BuildContext context) {
+    return ScreenUtilInit(
+      designSize: designSize,
+      minTextAdapt: true,
+      builder: (BuildContext context, Widget? child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: StoreConfig.storeName,
+          theme: buildAppTheme(),
+          locale: const Locale('ar'),
+          supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          home: const HomeView(),
+        );
+      },
+    );
+  }
+}
