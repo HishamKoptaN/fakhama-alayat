@@ -1,0 +1,94 @@
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fakhama_alayat/main.dart';
+
+// إعداد حجم الشاشة وضخ الصفحة الرئيسية لكل اختبار تفاعلي.
+Future<void> pumpHome(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(390, 844);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(() {
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
+  });
+  await tester.pumpWidget(const FakhamaAlayatApp());
+  await tester.pump();
+}
+
+void main() {
+  testWidgets('فتح تفاصيل منتج من الكتالوج ثم إغلاق الحوار', (
+    WidgetTester tester,
+  ) async {
+    await pumpHome(tester);
+
+    await tester.tap(find.text('تصفح الكتالوج'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('بوكسر قطن رجالي'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('استفسر الآن'), findsOneWidget);
+    expect(find.text('إغلاق'), findsOneWidget);
+
+    await tester.tap(find.text('إغلاق'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('إغلاق'), findsNothing);
+  });
+
+  testWidgets('البحث في الكتالوج ثم مسح الفلاتر يعيد كل المنتجات', (
+    WidgetTester tester,
+  ) async {
+    await pumpHome(tester);
+
+    await tester.tap(find.text('تصفح الكتالوج'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'دايس');
+    await tester.pumpAndSettle();
+
+    expect(find.text('بوكسر قطن رجالي'), findsNothing);
+    expect(find.text('بوكسر دايس رجالي'), findsOneWidget);
+    expect(find.text('مسح كل الفلاتر'), findsOneWidget);
+
+    await tester.tap(find.text('مسح كل الفلاتر'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('بوكسر قطن رجالي'), findsOneWidget);
+  });
+
+  testWidgets('زر التواصل يفتح رابطًا خارجيًا عبر url_launcher', (
+    WidgetTester tester,
+  ) async {
+    const MethodChannel channel = MethodChannel(
+      'plugins.flutter.io/url_launcher',
+    );
+    final List<MethodCall> calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (MethodCall call) async {
+          calls.add(call);
+          return true;
+        });
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    await pumpHome(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('تواصل معنا'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    final Finder button = find.text('كلمنا واتساب').evaluate().isNotEmpty
+        ? find.text('كلمنا واتساب')
+        : find.text('تابعنا على فيسبوك');
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+
+    expect(calls, isNotEmpty);
+  });
+}
