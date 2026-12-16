@@ -16,4 +16,13 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test
+      - run: flutter test --coverage
+      - name: Enforce minimum line coverage
+        shell: bash
+        run: |
+          awk -F: '/^LF:/{lf+=$2} /^LH:/{lh+=$2} END {
+            if (lf == 0) { print "No coverage data found"; exit 1 }
+            pct = 100 * lh / lf
+            printf "Line coverage: %.1f%% (minimum: 80%%)\n", pct
+            exit (pct < 80)
+          }' coverage/lcov.info
