@@ -1,0 +1,23 @@
+{
+  "projects": {
+    "default": "fakhama-alayat-dev",
+    "dev": "fakhama-alayat-dev",
+    "prod": "fakhama-alayat"
+  },
+  "targets": {
+    "fakhama-alayat-dev": {
+      "hosting": {
+        "dev": [
+          "fakhama-alayat-dev"
+        ]
+      }
+    },
+    "fakhama-alayat": {
+      "hosting": {
+        "prod": [
+          "fakhama-alayat"
+        ]
+      }
+    }
+  }
+}
