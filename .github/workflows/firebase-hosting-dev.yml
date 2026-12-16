@@ -1,0 +1,33 @@
+name: Deploy Web to Firebase Hosting (dev)
+
+# يحتاج السر FIREBASE_SERVICE_ACCOUNT_FAKHAMA_ALAYAT_DEV في إعدادات المستودع
+# (service account لمشروع fakhama-alayat-dev صلاحية Firebase Hosting Admin).
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-hosting-dev
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --release
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FAKHAMA_ALAYAT_DEV }}
+          projectId: fakhama-alayat-dev
+          target: dev
+          channelId: live
