@@ -14,11 +14,15 @@ class StoreConfig {
   static const String facebookUrl =
       'https://www.facebook.com/profile.php?id=61590251106841';
 
-  // مؤقت للمعاينة: رقم واتساب بصيغة دولية بدون علامة زائد، يُستبدل برقم المحل الحقيقي.
-  static const String whatsappNumber = '201000000000';
+  // أرقام المعاينة المؤقتة: أصفار واضحة، وتُعامل كغير متاحة حتى تُستبدل.
+  static const String _previewWhatsappNumber = '201000000000';
+  static const String _previewPhoneNumber = '01000000000';
 
-  // مؤقت للمعاينة: رقم الهاتف الظاهر للعملاء، يُستبدل برقم المحل الحقيقي.
-  static const String phoneNumber = '01000000000';
+  // رقم واتساب المحل بصيغة دولية بدون علامة زائد.
+  static const String whatsappNumber = _previewWhatsappNumber;
+
+  // رقم الهاتف الظاهر للعملاء.
+  static const String phoneNumber = _previewPhoneNumber;
 
   // العياط هي المدينة الظاهرة في اسم الصفحة، والعنوان التفصيلي الحالي مؤقت عام.
   static const String address = 'العياط، محافظة الجيزة';
@@ -32,11 +36,12 @@ class StoreConfig {
   static const String paymentMethods = 'كاش عند الاستلام في المحل أو عند التوصيل';
 
   static bool get hasWhatsApp {
-    return whatsappNumber.isNotEmpty;
+    return whatsappNumber.isNotEmpty &&
+        whatsappNumber != _previewWhatsappNumber;
   }
 
   static bool get hasPhone {
-    return phoneNumber.isNotEmpty;
+    return phoneNumber.isNotEmpty && phoneNumber != _previewPhoneNumber;
   }
 
   static bool get hasAddressDetails {

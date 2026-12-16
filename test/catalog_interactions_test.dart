@@ -90,5 +90,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(calls, isNotEmpty);
+    expect(calls.first.arguments.toString(), contains('facebook.com'));
   });
 }

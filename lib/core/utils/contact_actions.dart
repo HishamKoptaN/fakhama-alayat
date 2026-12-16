@@ -14,11 +14,11 @@ void openFacebook() {
 
 // فتح الواتساب على رقم المحل، مع رسالة جاهزة اختيارية.
 void openWhatsApp({String? message}) {
-  final String number = StoreConfig.whatsappNumber;
-  if (number.isEmpty) {
+  if (!StoreConfig.hasWhatsApp) {
     openFacebook();
     return;
   }
+  final String number = StoreConfig.whatsappNumber;
   String url = 'https://wa.me/$number';
   if (message != null && message.isNotEmpty) {
     url = '$url?text=${Uri.encodeComponent(message)}';
@@ -28,10 +28,9 @@ void openWhatsApp({String? message}) {
 
 // فتح طلب الاتصال برقم المحل عند توفره.
 void openPhone() {
-  final String number = StoreConfig.phoneNumber;
-  if (number.isEmpty) {
+  if (!StoreConfig.hasPhone) {
     openFacebook();
     return;
   }
-  openExternalUrl('tel:$number');
+  openExternalUrl('tel:${StoreConfig.phoneNumber}');
 }
