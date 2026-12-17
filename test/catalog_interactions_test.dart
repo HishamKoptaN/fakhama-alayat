@@ -92,4 +92,39 @@ void main() {
     expect(calls, isNotEmpty);
     expect(calls.first.arguments.toString(), contains('facebook.com'));
   });
+
+  testWidgets('زر نسخ الرابط ينسخ رابط الفلاتر الحالي', (
+    WidgetTester tester,
+  ) async {
+    String? copied;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, (
+          MethodCall call,
+        ) async {
+          if (call.method == 'Clipboard.setData') {
+            copied =
+                (call.arguments as Map<Object?, Object?>)['text'] as String?;
+          }
+          return null;
+        });
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null);
+    });
+
+    await pumpHome(tester);
+    await tester.scrollUntilVisible(
+      find.byTooltip('نسخ رابط الفلاتر'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('نسخ رابط الفلاتر'));
+    await tester.pumpAndSettle();
+
+    expect(copied, isNotNull);
+    expect(copied, contains('fakhama'));
+    expect(find.text('تم نسخ رابط الفلاتر'), findsOneWidget);
+  });
 }
