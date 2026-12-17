@@ -9,7 +9,7 @@ part 'catalog_state.dart';
 
 // إدارة فلاتر الكتالوج وحساب المنتجات المطابقة.
 class CatalogCubit extends Cubit<CatalogState> {
-  CatalogCubit() : super(const CatalogState());
+  CatalogCubit([super.initialState = const CatalogState()]);
 
   void selectBrand(StoreBrand? brand) {
     emit(state.copyWith(brand: brand));
