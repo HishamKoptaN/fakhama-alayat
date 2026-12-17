@@ -29,6 +29,18 @@ class _HomeViewState extends State<HomeView> {
   final GlobalKey _contactKey = GlobalKey();
 
   @override
+  void initState() {
+    super.initState();
+    // رابط مشترك فيه فلاتر: ينزل بالصفحة مباشرة إلى الكتالوج.
+    final CatalogState initial = CatalogQuery.read(Uri.base);
+    if (initial.hasFilters) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _scrollTo(_catalogKey);
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _scrollController.dispose();
     super.dispose();

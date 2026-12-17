@@ -24,6 +24,13 @@ void main() {
     expect(state.category, isNull);
   });
 
+  test('hasFilters يتحقق من وجود أي فلتر', () {
+    expect(const CatalogState().hasFilters, isFalse);
+    expect(const CatalogState(brand: StoreBrand.dice).hasFilters, isTrue);
+    expect(const CatalogState(category: StoreCategory.men).hasFilters, isTrue);
+    expect(const CatalogState(query: 'قطن').hasFilters, isTrue);
+  });
+
   test('كتابة الفلاتر في الرابط ثم إزالتها عند المسح', () {
     final Uri base = Uri.parse('https://site.dev/');
     final Uri filtered = CatalogQuery.write(
