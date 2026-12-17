@@ -13,7 +13,10 @@ import 'widgets/home/home_body.dart';
 
 // الصفحة الرئيسية للموقع: بطل وماركات وأقسام وكتالوج وتواصل في تمرير واحد.
 class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+  const HomeView({super.key, this.initialUri});
+
+  // رابط ابتدائي اختياري للاختبارات؛ الافتراضي هو رابط الصفحة الحالي.
+  final Uri? initialUri;
 
   @override
   State<HomeView> createState() {
@@ -27,13 +30,14 @@ class _HomeViewState extends State<HomeView> {
   final GlobalKey _brandsKey = GlobalKey();
   final GlobalKey _catalogKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
+  late final Uri _initialUri;
 
   @override
   void initState() {
     super.initState();
+    _initialUri = widget.initialUri ?? Uri.base;
     // رابط مشترك فيه فلاتر: ينزل بالصفحة مباشرة إلى الكتالوج.
-    final CatalogState initial = CatalogQuery.read(Uri.base);
-    if (initial.hasFilters) {
+    if (CatalogQuery.read(_initialUri).hasFilters) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _scrollTo(_catalogKey);
       });
@@ -62,7 +66,7 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (BuildContext context) {
-        final CatalogCubit cubit = CatalogCubit(CatalogQuery.read(Uri.base));
+        final CatalogCubit cubit = CatalogCubit(CatalogQuery.read(_initialUri));
         if (kIsWeb) {
           cubit.stream.listen((CatalogState state) {
             SystemNavigator.routeInformationUpdated(
