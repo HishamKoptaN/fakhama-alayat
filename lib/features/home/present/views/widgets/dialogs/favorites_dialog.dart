@@ -12,8 +12,12 @@ import 'package:fakhama_alayat/features/home/present/cubit/favorites_cubit.dart'
 void showFavoritesDialog(BuildContext context) {
   showDialog<void>(
     context: context,
-    builder: (BuildContext context) {
-      return const FavoritesDialog();
+    builder: (BuildContext dialogContext) {
+      // النافذة مسار جديد خارج شجرة الصفحة، فنمرر الكيوبت صراحة.
+      return BlocProvider<FavoritesCubit>.value(
+        value: context.read<FavoritesCubit>(),
+        child: const FavoritesDialog(),
+      );
     },
   );
 }
