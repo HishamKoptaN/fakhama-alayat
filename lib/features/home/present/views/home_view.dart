@@ -1,19 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/services.dart';
 
 import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
 
+import 'home_sections.dart';
+import 'widgets/home/catalog_scope.dart';
 import 'widgets/home/home_app_bar.dart';
 import 'widgets/home/home_body.dart';
 
 // الصفحة الرئيسية للموقع: بطل وماركات وأقسام وكتالوج وتواصل في تمرير واحد.
 class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+  const HomeView({super.key, this.initialUri});
+
+  // رابط ابتدائي اختياري للاختبارات؛ الافتراضي هو رابط الصفحة الحالي.
+  final Uri? initialUri;
 
   @override
   State<HomeView> createState() {
@@ -23,19 +26,17 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> {
   final ScrollController _scrollController = ScrollController();
-  final GlobalKey _topKey = GlobalKey();
-  final GlobalKey _brandsKey = GlobalKey();
-  final GlobalKey _catalogKey = GlobalKey();
-  final GlobalKey _contactKey = GlobalKey();
+  final HomeSections _sections = HomeSections();
+  late final Uri _initialUri;
 
   @override
   void initState() {
     super.initState();
+    _initialUri = widget.initialUri ?? Uri.base;
     // رابط مشترك فيه فلاتر: ينزل بالصفحة مباشرة إلى الكتالوج.
-    final CatalogState initial = CatalogQuery.read(Uri.base);
-    if (initial.hasFilters) {
+    if (CatalogQuery.read(_initialUri).hasFilters) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _scrollTo(_catalogKey);
+        _sections.scrollTo(_sections.catalog);
       });
     }
   }
@@ -46,33 +47,10 @@ class _HomeViewState extends State<HomeView> {
     super.dispose();
   }
 
-  void _scrollTo(GlobalKey key) {
-    final BuildContext? targetContext = key.currentContext;
-    if (targetContext == null) {
-      return;
-    }
-    Scrollable.ensureVisible(
-      targetContext,
-      duration: const Duration(milliseconds: 450),
-      curve: Curves.easeInOut,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (BuildContext context) {
-        final CatalogCubit cubit = CatalogCubit(CatalogQuery.read(Uri.base));
-        if (kIsWeb) {
-          cubit.stream.listen((CatalogState state) {
-            SystemNavigator.routeInformationUpdated(
-              uri: CatalogQuery.write(Uri.base, state),
-              replace: true,
-            );
-          });
-        }
-        return cubit;
-      },
+    return CatalogScope(
+      initialUri: _initialUri,
       child: Builder(
         builder: (BuildContext context) {
           final bool isWide = MediaQuery.sizeOf(context).width >= 700;
@@ -80,34 +58,34 @@ class _HomeViewState extends State<HomeView> {
             appBar: HomeAppBar(
               isWide: isWide,
               onHomeTap: () {
-                _scrollTo(_topKey);
+                _sections.scrollTo(_sections.top);
               },
               onBrandsTap: () {
-                _scrollTo(_brandsKey);
+                _sections.scrollTo(_sections.brands);
               },
               onCatalogTap: () {
-                _scrollTo(_catalogKey);
+                _sections.scrollTo(_sections.catalog);
               },
               onContactTap: () {
-                _scrollTo(_contactKey);
+                _sections.scrollTo(_sections.contact);
               },
             ),
             body: HomeBody(
               controller: _scrollController,
-              topKey: _topKey,
-              brandsKey: _brandsKey,
-              catalogKey: _catalogKey,
-              contactKey: _contactKey,
+              topKey: _sections.top,
+              brandsKey: _sections.brands,
+              catalogKey: _sections.catalog,
+              contactKey: _sections.contact,
               onBrowseProducts: () {
-                _scrollTo(_catalogKey);
+                _sections.scrollTo(_sections.catalog);
               },
               onBrandTap: (StoreBrand brand) {
                 context.read<CatalogCubit>().selectBrand(brand);
-                _scrollTo(_catalogKey);
+                _sections.scrollTo(_sections.catalog);
               },
               onCategoryTap: (StoreCategory category) {
                 context.read<CatalogCubit>().selectCategory(category);
-                _scrollTo(_catalogKey);
+                _sections.scrollTo(_sections.catalog);
               },
             ),
           );

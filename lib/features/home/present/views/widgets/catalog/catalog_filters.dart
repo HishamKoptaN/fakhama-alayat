@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
 
 import 'catalog_search_field.dart';
 
@@ -22,7 +24,19 @@ class CatalogFilters extends StatelessWidget {
     return Column(
       crossAxisAlignment: .start,
       children: <Widget>[
-        CatalogSearchField(onChanged: cubit.search),
+        Row(
+          children: <Widget>[
+            Expanded(child: CatalogSearchField(onChanged: cubit.search)),
+            SizedBox(width: 8.w),
+            IconButton.filledTonal(
+              tooltip: 'نسخ رابط الفلاتر',
+              onPressed: () {
+                _copyLink(context, cubit);
+              },
+              icon: const FaIcon(FontAwesomeIcons.link),
+            ),
+          ],
+        ),
         SizedBox(height: 10.h),
         _brandChips(context),
         SizedBox(height: 8.h),
@@ -36,6 +50,18 @@ class CatalogFilters extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+
+  // نسخ رابط الصفحة الحالي بفلاتره إلى الحافظة.
+  Future<void> _copyLink(BuildContext context, CatalogCubit cubit) async {
+    final Uri link = CatalogQuery.write(Uri.base, cubit.state);
+    await Clipboard.setData(ClipboardData(text: link.toString()));
+    if (!context.mounted) {
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تم نسخ رابط الفلاتر')),
     );
   }
 

@@ -24,9 +24,16 @@ Size designSizeFor(Size logicalSize) {
 }
 
 class FakhamaAlayatApp extends StatelessWidget {
-  const FakhamaAlayatApp({super.key, this.designSize = const Size(390, 844)});
+  const FakhamaAlayatApp({
+    super.key,
+    this.designSize = const Size(390, 844),
+    this.initialUri,
+  });
 
   final Size designSize;
+
+  // رابط ابتدائي اختياري للاختبارات؛ الافتراضي هو رابط الصفحة الحالي.
+  final Uri? initialUri;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +50,7 @@ class FakhamaAlayatApp extends StatelessWidget {
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
             ...GlobalMaterialLocalizations.delegates,
           ],
-          home: const HomeView(),
+          home: HomeView(initialUri: initialUri),
         );
       },
     );
