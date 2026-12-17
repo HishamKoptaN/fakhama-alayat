@@ -41,3 +41,18 @@ jobs:
           projectId: fakhama-alayat-dev
           target: dev
           channelId: live
+      - name: Verify deployed site
+        if: steps.firebase-secret.outputs.present == 'true'
+        shell: bash
+        run: |
+          for attempt in {1..6}; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" https://fakhama-alayat-dev.web.app)
+            if [ "$code" = "200" ]; then
+              echo "الموقع المنشور يستجيب بحالة 200"
+              exit 0
+            fi
+            echo "المحاولة $attempt: الحالة $code، إعادة المحاولة بعد 10 ثوان..."
+            sleep 10
+          done
+          echo "الموقع المنشور لم يستجب بحالة 200"
+          exit 1
