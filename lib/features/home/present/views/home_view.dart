@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart';
 
 import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
 
 import 'widgets/home/home_app_bar.dart';
 import 'widgets/home/home_body.dart';
@@ -24,6 +27,18 @@ class _HomeViewState extends State<HomeView> {
   final GlobalKey _brandsKey = GlobalKey();
   final GlobalKey _catalogKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    // رابط مشترك فيه فلاتر: ينزل بالصفحة مباشرة إلى الكتالوج.
+    final CatalogState initial = CatalogQuery.read(Uri.base);
+    if (initial.hasFilters) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _scrollTo(_catalogKey);
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -47,7 +62,16 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (BuildContext context) {
-        return CatalogCubit();
+        final CatalogCubit cubit = CatalogCubit(CatalogQuery.read(Uri.base));
+        if (kIsWeb) {
+          cubit.stream.listen((CatalogState state) {
+            SystemNavigator.routeInformationUpdated(
+              uri: CatalogQuery.write(Uri.base, state),
+              replace: true,
+            );
+          });
+        }
+        return cubit;
       },
       child: Builder(
         builder: (BuildContext context) {

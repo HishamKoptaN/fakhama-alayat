@@ -18,8 +18,7 @@ class CatalogFilters extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final CatalogCubit cubit = context.read<CatalogCubit>();
-    final bool hasFilters =
-        state.brand != null || state.category != null || state.query.isNotEmpty;
+    final bool hasFilters = state.hasFilters;
     return Column(
       crossAxisAlignment: .start,
       children: <Widget>[

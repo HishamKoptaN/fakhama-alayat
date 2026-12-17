@@ -8,6 +8,11 @@ class CatalogState {
   final StoreCategory? category;
   final String query;
 
+  // هل يوجد فلتر نشط واحد على الأقل؟
+  bool get hasFilters {
+    return brand != null || category != null || query.isNotEmpty;
+  }
+
   static const Object _unset = Object();
 
   CatalogState copyWith({

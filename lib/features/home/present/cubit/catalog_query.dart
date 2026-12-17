@@ -1,0 +1,74 @@
+import '../../domain/entities/store_brand.dart';
+import '../../domain/entities/store_category.dart';
+import 'catalog_cubit.dart';
+
+// قراءة وكتابة فلاتر الكتالوج في رابط الصفحة: brand وcategory وq.
+class CatalogQuery {
+  const CatalogQuery._();
+
+  // استخراج حالة الفلاتر من رابط الصفحة، مع تجاهل القيم غير المعروفة.
+  static CatalogState read(Uri uri) {
+    final Map<String, String> params = uri.queryParameters;
+    return CatalogState(
+      brand: _brandByName(params['brand']),
+      category: _categoryByName(params['category']),
+      query: params['q'] ?? '',
+    );
+  }
+
+  // إنتاج رابط جديد يحمل فلاتر الحالة الحالية، أو نظيفاً عند مسحها.
+  static Uri write(Uri base, CatalogState state) {
+    final Map<String, String> params = Map<String, String>.of(
+      base.queryParameters,
+    );
+    _setOrRemove(params, 'brand', state.brand?.name);
+    _setOrRemove(params, 'category', state.category?.name);
+    _setOrRemove(params, 'q', state.query.trim());
+    final String query = Uri(queryParameters: params).query;
+    return Uri(
+      scheme: base.scheme,
+      userInfo: base.userInfo.isEmpty ? null : base.userInfo,
+      host: base.host.isEmpty ? null : base.host,
+      port: base.hasPort ? base.port : null,
+      path: base.path,
+      query: query.isEmpty ? null : query,
+      fragment: base.hasFragment ? base.fragment : null,
+    );
+  }
+
+  static void _setOrRemove(
+    Map<String, String> params,
+    String key,
+    String? value,
+  ) {
+    if (value == null || value.isEmpty) {
+      params.remove(key);
+    } else {
+      params[key] = value;
+    }
+  }
+
+  static StoreBrand? _brandByName(String? name) {
+    if (name == null) {
+      return null;
+    }
+    for (final StoreBrand brand in StoreBrand.values) {
+      if (brand.name == name) {
+        return brand;
+      }
+    }
+    return null;
+  }
+
+  static StoreCategory? _categoryByName(String? name) {
+    if (name == null) {
+      return null;
+    }
+    for (final StoreCategory category in StoreCategory.values) {
+      if (category.name == name) {
+        return category;
+      }
+    }
+    return null;
+  }
+}
