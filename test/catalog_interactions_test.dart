@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fakhama_alayat/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // إعداد حجم الشاشة وضخ الصفحة الرئيسية لكل اختبار تفاعلي.
 Future<void> pumpHome(WidgetTester tester) async {
@@ -126,5 +127,41 @@ void main() {
     expect(copied, isNotNull);
     expect(copied, contains('fakhama'));
     expect(find.text('تم نسخ رابط الفلاتر'), findsOneWidget);
+  });
+
+  testWidgets('حفظ منتج في المفضلة يظهر في النافذة ويمكن إزالته', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await pumpHome(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('الكتالوج'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byTooltip('حفظ في المفضلة').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('حفظ في المفضلة').first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('المفضلة'));
+    await tester.pumpAndSettle();
+
+    final Finder dialog = find.byType(AlertDialog);
+    expect(dialog, findsOneWidget);
+    expect(
+      find.descendant(of: dialog, matching: find.text('بوكسر قطن رجالي')),
+      findsOneWidget,
+    );
+
+    await tester.tap(
+      find.descendant(of: dialog, matching: find.byTooltip('إزالة من المفضلة')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('لا توجد منتجات محفوظة'), findsOneWidget);
   });
 }
