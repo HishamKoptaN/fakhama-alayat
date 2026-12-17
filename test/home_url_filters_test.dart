@@ -35,4 +35,23 @@ void main() {
     expect(find.text('بوكسر قطن رجالي'), findsOneWidget);
     expect(find.text('بوكسر دايس رجالي'), findsNothing);
   });
+
+  testWidgets('فتح رابط منتج يعرض نافذة تفاصيله', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      FakhamaAlayatApp(
+        initialUri: Uri.parse('https://site.dev/?product=cottonil-men-boxer'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('استفسر الآن'), findsOneWidget);
+    expect(find.text('إغلاق'), findsOneWidget);
+  });
 }

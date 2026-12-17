@@ -8,6 +8,7 @@ import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 
 import '../cards/category_icon.dart';
+import 'product_share_button.dart';
 
 // فتح نافذة تفاصيل منتج واحد.
 void showProductDetails(BuildContext context, StoreProduct product) {
@@ -65,6 +66,7 @@ class ProductDetailsDialog extends StatelessWidget {
         ],
       ),
       actions: <Widget>[
+        ProductShareButton(productId: product.id),
         TextButton(
           onPressed: () {
             Navigator.of(context).pop();
