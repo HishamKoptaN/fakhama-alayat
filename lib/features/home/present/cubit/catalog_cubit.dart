@@ -51,9 +51,24 @@ List<StoreProduct> filterProducts(
 }
 
 bool _matchesQuery(StoreProduct product, String query) {
-  final String haystack =
-      '${product.name} ${product.brand.arabicLabel} ${product.brand.latinLabel} ${product.category.arabicLabel} ${product.description}';
-  return haystack.contains(query);
+  final String haystack = _normalizeSearchText(
+    '${product.name} ${product.brand.arabicLabel} ${product.brand.latinLabel} ${product.category.arabicLabel} ${product.description}',
+  );
+  return haystack.contains(_normalizeSearchText(query));
+}
+
+// تطبيع نص البحث: توحيد الحروف العربية وإزالة التشكيل وتوحيد حالة الأحرف.
+String _normalizeSearchText(String text) {
+  return text
+      .toLowerCase()
+      .replaceAll(RegExp('[\u064B-\u065F\u0670]'), '')
+      .replaceAll('أ', 'ا')
+      .replaceAll('إ', 'ا')
+      .replaceAll('آ', 'ا')
+      .replaceAll('ة', 'ه')
+      .replaceAll('ى', 'ي')
+      .replaceAll('ؤ', 'و')
+      .replaceAll('ئ', 'ي');
 }
 
 // المنتجات المطابقة لفلاتر الكتالوج الحالي.
