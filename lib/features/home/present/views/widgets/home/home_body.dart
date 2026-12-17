@@ -10,6 +10,7 @@ import '../contact/store_footer.dart';
 import '../shop/brands_section.dart';
 import '../shop/categories_section.dart';
 import 'hero_section.dart';
+import 'preview_banner.dart';
 
 // جسم الصفحة الرئيسية: قائمة تمرير واحدة بعرض أقصى متجاوب مع الشاشة.
 class HomeBody extends StatelessWidget {
@@ -52,6 +53,8 @@ class HomeBody extends StatelessWidget {
               controller: controller,
               padding: .all(16.r),
               children: <Widget>[
+                const PreviewBanner(),
+                SizedBox(height: 12.h),
                 KeyedSubtree(
                   key: topKey,
                   child: HeroSection(onBrowseProducts: onBrowseProducts),
