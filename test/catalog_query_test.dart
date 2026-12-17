@@ -24,6 +24,18 @@ void main() {
     expect(state.category, isNull);
   });
 
+  test('قراءة وكتابة رابط منتج محدد', () {
+    final Uri base = Uri.parse('https://site.dev/?brand=dice');
+    final Uri productLink = CatalogQuery.writeProductId(
+      base,
+      'cottonil-men-boxer',
+    );
+    expect(productLink.queryParameters['product'], 'cottonil-men-boxer');
+    expect(productLink.queryParameters['brand'], 'dice');
+    expect(CatalogQuery.readProductId(productLink), 'cottonil-men-boxer');
+    expect(CatalogQuery.readProductId(base), isNull);
+  });
+
   test('hasFilters يتحقق من وجود أي فلتر', () {
     expect(const CatalogState().hasFilters, isFalse);
     expect(const CatalogState(brand: StoreBrand.dice).hasFilters, isTrue);

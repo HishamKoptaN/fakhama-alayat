@@ -24,6 +24,25 @@ class CatalogQuery {
     _setOrRemove(params, 'brand', state.brand?.name);
     _setOrRemove(params, 'category', state.category?.name);
     _setOrRemove(params, 'q', state.query.trim());
+    return _build(base, params);
+  }
+
+  // معرّف منتج مطلوب فتحه من الرابط إن وجد.
+  static String? readProductId(Uri uri) {
+    final String? id = uri.queryParameters['product'];
+    return (id == null || id.isEmpty) ? null : id;
+  }
+
+  // رابط لمشاركة منتج محدد مع بقاء بقية الفلاتر.
+  static Uri writeProductId(Uri base, String productId) {
+    final Map<String, String> params = Map<String, String>.of(
+      base.queryParameters,
+    );
+    params['product'] = productId;
+    return _build(base, params);
+  }
+
+  static Uri _build(Uri base, Map<String, String> params) {
     final String query = Uri(queryParameters: params).query;
     return Uri(
       scheme: base.scheme,
