@@ -1,8 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:fakhama_alayat/config/store_config.dart';
 import 'package:fakhama_alayat/core/utils/contact_actions.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/favorites_cubit.dart';
+
+import '../dialogs/favorites_dialog.dart';
 
 // الشريط العلوي: اسم المحل وروابط أقسام الصفحة وزر فيسبوك.
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -40,6 +44,21 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           TextButton(onPressed: onCatalogTap, child: const Text('الكتالوج')),
           TextButton(onPressed: onContactTap, child: const Text('تواصل معنا')),
         ],
+        IconButton(
+          tooltip: 'المفضلة',
+          onPressed: () {
+            showFavoritesDialog(context);
+          },
+          icon: BlocBuilder<FavoritesCubit, Set<String>>(
+            builder: (BuildContext context, Set<String> favorites) {
+              return Badge(
+                isLabelVisible: favorites.isNotEmpty,
+                label: Text('${favorites.length}'),
+                child: const FaIcon(FontAwesomeIcons.heart),
+              );
+            },
+          ),
+        ),
         IconButton(
           tooltip: 'فيسبوك',
           onPressed: () {
