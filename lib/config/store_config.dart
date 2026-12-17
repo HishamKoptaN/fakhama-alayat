@@ -59,4 +59,10 @@ class StoreConfig {
   static bool get hasPaymentMethods {
     return paymentMethods.isNotEmpty;
   }
+
+  // هل ما زالت بيانات التواصل المؤقتة للمعاينة هي المعروضة؟
+  static bool get isPreviewData {
+    return whatsappNumber == _previewWhatsappNumber ||
+        phoneNumber == _previewPhoneNumber;
+  }
 }
