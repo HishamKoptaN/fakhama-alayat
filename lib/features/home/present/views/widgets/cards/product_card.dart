@@ -71,7 +71,10 @@ class ProductCard extends StatelessWidget {
                       Expanded(
                         child: FilledButton(
                           onPressed: onDetails,
-                          child: const Text('التفاصيل'),
+                          child: const FittedBox(
+                            fit: .scaleDown,
+                            child: Text('التفاصيل'),
+                          ),
                         ),
                       ),
                       SizedBox(width: 8.w),
@@ -80,7 +83,10 @@ class ProductCard extends StatelessWidget {
                           onPressed: () {
                             openWhatsApp(message: product.inquiryMessage);
                           },
-                          child: const Text('استفسر'),
+                          child: const FittedBox(
+                            fit: .scaleDown,
+                            child: Text('استفسر'),
+                          ),
                         ),
                       ),
                     ],
