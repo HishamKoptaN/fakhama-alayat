@@ -4,8 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
-import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
 
+import 'home_deep_link.dart';
 import 'home_sections.dart';
 import 'widgets/home/catalog_scope.dart';
 import 'widgets/home/home_app_bar.dart';
@@ -33,12 +33,9 @@ class _HomeViewState extends State<HomeView> {
   void initState() {
     super.initState();
     _initialUri = widget.initialUri ?? Uri.base;
-    // رابط مشترك فيه فلاتر: ينزل بالصفحة مباشرة إلى الكتالوج.
-    if (CatalogQuery.read(_initialUri).hasFilters) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _sections.scrollTo(_sections.catalog);
-      });
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      HomeDeepLinks.apply(context, _initialUri, _sections);
+    });
   }
 
   @override

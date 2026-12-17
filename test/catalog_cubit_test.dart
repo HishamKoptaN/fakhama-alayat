@@ -48,6 +48,30 @@ void main() {
       }
     });
 
+    test('البحث يتجاهل حالة الأحرف اللاتينية', () {
+      final List<StoreProduct> result = filterProducts(
+        catalogProducts,
+        const CatalogState(query: 'dice'),
+      );
+      expect(result, isNotEmpty);
+      for (final StoreProduct product in result) {
+        expect(product.brand, StoreBrand.dice);
+      }
+    });
+
+    test('البحث يوحّد صيغ الحروف العربية', () {
+      final List<StoreProduct> withHamza = filterProducts(
+        catalogProducts,
+        const CatalogState(query: 'أطفال'),
+      );
+      final List<StoreProduct> withoutHamza = filterProducts(
+        catalogProducts,
+        const CatalogState(query: 'اطفال'),
+      );
+      expect(withHamza, isNotEmpty);
+      expect(withoutHamza.map((StoreProduct p) => p.id), withHamza.map((StoreProduct p) => p.id));
+    });
+
     test('فلاتر مجمعة بدون نتائج ترجع قائمة فارغة', () {
       final List<StoreProduct> result = filterProducts(
         catalogProducts,

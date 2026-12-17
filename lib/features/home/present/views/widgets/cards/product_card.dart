@@ -7,6 +7,7 @@ import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 
 import 'product_card_header.dart';
+import 'favorite_button.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
@@ -35,11 +36,18 @@ class ProductCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: .start,
                 children: <Widget>[
-                  Text(
-                    product.name,
-                    maxLines: 2,
-                    overflow: .ellipsis,
-                    style: textTheme.titleSmall,
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          product.name,
+                          maxLines: 2,
+                          overflow: .ellipsis,
+                          style: textTheme.titleSmall,
+                        ),
+                      ),
+                      FavoriteButton(productId: product.id),
+                    ],
                   ),
                   SizedBox(height: 4.h),
                   Text(

@@ -12,6 +12,16 @@ const List<StoreProduct> catalogProducts = <StoreProduct>[
   ...calvinKleinProducts,
 ];
 
+// منتج واحد بمعرّفه إن وجد.
+StoreProduct? productById(String id) {
+  for (final StoreProduct product in catalogProducts) {
+    if (product.id == id) {
+      return product;
+    }
+  }
+  return null;
+}
+
 // عدد منتجات قسم معين داخل الكتالوج الحالي.
 int countByCategory(List<StoreProduct> products, StoreCategory category) {
   int count = 0;

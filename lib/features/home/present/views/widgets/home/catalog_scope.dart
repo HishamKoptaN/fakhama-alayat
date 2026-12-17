@@ -5,8 +5,9 @@ import 'package:flutter/services.dart';
 
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/favorites_cubit.dart';
 
-// يوفّر كيوبت الكتالوج ويزامن حالته مع رابط الصفحة على الويب.
+// يوفّر كيوبت الكتالوج والمفضلة ويزامن حالة الكتالوج مع رابط الصفحة على الويب.
 class CatalogScope extends StatelessWidget {
   const CatalogScope({
     super.key,
@@ -19,19 +20,30 @@ class CatalogScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<CatalogCubit>(
-      create: (BuildContext context) {
-        final CatalogCubit cubit = CatalogCubit(CatalogQuery.read(initialUri));
-        if (kIsWeb) {
-          cubit.stream.listen((CatalogState state) {
-            SystemNavigator.routeInformationUpdated(
-              uri: CatalogQuery.write(Uri.base, state),
-              replace: true,
+    return MultiBlocProvider(
+      providers: <BlocProvider<dynamic>>[
+        BlocProvider<CatalogCubit>(
+          create: (BuildContext context) {
+            final CatalogCubit cubit = CatalogCubit(
+              CatalogQuery.read(initialUri),
             );
-          });
-        }
-        return cubit;
-      },
+            if (kIsWeb) {
+              cubit.stream.listen((CatalogState state) {
+                SystemNavigator.routeInformationUpdated(
+                  uri: CatalogQuery.write(Uri.base, state),
+                  replace: true,
+                );
+              });
+            }
+            return cubit;
+          },
+        ),
+        BlocProvider<FavoritesCubit>(
+          create: (BuildContext context) {
+            return FavoritesCubit()..load();
+          },
+        ),
+      ],
       child: child,
     );
   }
