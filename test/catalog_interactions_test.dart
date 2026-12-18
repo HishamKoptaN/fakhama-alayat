@@ -164,4 +164,31 @@ void main() {
 
     expect(find.textContaining('لا توجد منتجات محفوظة'), findsOneWidget);
   });
+
+  testWidgets('الزر العائم يفتح رابط التواصل', (WidgetTester tester) async {
+    const MethodChannel channel = MethodChannel(
+      'plugins.flutter.io/url_launcher',
+    );
+    final List<MethodCall> calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (MethodCall call) async {
+          calls.add(call);
+          return true;
+        });
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    await pumpHome(tester);
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+
+    expect(calls, isNotEmpty);
+    expect(
+      calls.first.arguments.toString(),
+      anyOf(contains('wa.me'), contains('facebook.com')),
+    );
+  });
 }
