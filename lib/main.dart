@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'config/app_theme.dart';
 import 'config/store_config.dart';
 import 'features/home/present/views/home_view.dart';
+import 'features/home/present/views/widgets/home/catalog_scope.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,16 +42,19 @@ class FakhamaAlayatApp extends StatelessWidget {
       designSize: designSize,
       minTextAdapt: true,
       builder: (BuildContext context, Widget? child) {
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: StoreConfig.storeName,
-          theme: buildAppTheme(),
-          locale: const Locale('ar'),
-          supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
-          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-            ...GlobalMaterialLocalizations.delegates,
-          ],
-          home: HomeView(initialUri: initialUri),
+        return CatalogScope(
+          initialUri: initialUri ?? Uri.base,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: StoreConfig.storeName,
+            theme: buildAppTheme(),
+            locale: const Locale('ar'),
+            supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
+            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            home: HomeView(initialUri: initialUri),
+          ),
         );
       },
     );

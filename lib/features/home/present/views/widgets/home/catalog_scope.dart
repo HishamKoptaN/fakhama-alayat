@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/favorites_cubit.dart';
 
 // يوفّر كيوبت الكتالوج والمفضلة ويزامن حالة الكتالوج مع رابط الصفحة على الويب.
@@ -41,6 +42,11 @@ class CatalogScope extends StatelessWidget {
         BlocProvider<FavoritesCubit>(
           create: (BuildContext context) {
             return FavoritesCubit()..load();
+          },
+        ),
+        BlocProvider<CartCubit>(
+          create: (BuildContext context) {
+            return CartCubit()..load();
           },
         ),
       ],

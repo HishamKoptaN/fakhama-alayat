@@ -191,4 +191,34 @@ void main() {
       anyOf(contains('wa.me'), contains('facebook.com')),
     );
   });
+
+  testWidgets('إضافة منتج للسلة تظهر في نافذة السلة', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await pumpHome(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('الكتالوج'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('التفاصيل').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('التفاصيل').first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('أضف للسلة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إغلاق'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('السلة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('سلة الطلبات'), findsOneWidget);
+    expect(find.text('بوكسر قطن رجالي'), findsWidgets);
+  });
 }

@@ -10,7 +10,7 @@ const List<StoreProduct> cottonilProducts = <StoreProduct>[
     category: .men,
     sizes: 'M - 3XL',
     description: 'بوكسر رجالي قطن مريح للاستخدام اليومي.',
-    priceLabel: '75 جنيه',
+    price: 75,
   ),
   StoreProduct(
     id: 'cottonil-men-vest',
@@ -19,7 +19,7 @@ const List<StoreProduct> cottonilProducts = <StoreProduct>[
     category: .men,
     sizes: 'M - 3XL',
     description: 'فانلة قطن داخلية خفيفة تحت الملابس.',
-    priceLabel: '65 جنيه',
+    price: 65,
   ),
   StoreProduct(
     id: 'cottonil-women-pajama',
@@ -28,7 +28,7 @@ const List<StoreProduct> cottonilProducts = <StoreProduct>[
     category: .homewear,
     sizes: 'M - 2XL',
     description: 'بيجاما حريمي قطن بخامة ناعمة للبيت.',
-    priceLabel: '350 جنيه',
+    price: 350,
   ),
   StoreProduct(
     id: 'cottonil-kids-set',
@@ -37,7 +37,7 @@ const List<StoreProduct> cottonilProducts = <StoreProduct>[
     category: .kids,
     sizes: 'حسب السن',
     description: 'طقم قطن للأطفال مريح على الجلد.',
-    priceLabel: '180 جنيه',
+    price: 180,
   ),
   StoreProduct(
     id: 'cottonil-men-winter',
@@ -46,6 +46,6 @@ const List<StoreProduct> cottonilProducts = <StoreProduct>[
     category: .winter,
     sizes: 'M - 3XL',
     description: 'دفاية شتوية ثقيلة للبرد الشديد.',
-    priceLabel: '450 جنيه',
+    price: 450,
   ),
 ];

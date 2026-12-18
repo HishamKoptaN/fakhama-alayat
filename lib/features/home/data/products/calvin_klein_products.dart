@@ -10,7 +10,7 @@ const List<StoreProduct> calvinKleinProducts = <StoreProduct>[
     category: .men,
     sizes: 'M - XL',
     description: 'بوكسر رجالي بحزام مطبوع وقصّة عصرية.',
-    priceLabel: '250 جنيه',
+    price: 250,
   ),
   StoreProduct(
     id: 'ck-men-boxer-pack',
@@ -19,7 +19,7 @@ const List<StoreProduct> calvinKleinProducts = <StoreProduct>[
     category: .men,
     sizes: 'M - XL',
     description: 'طقم بوكسرات رجالي بأكثر من قطعة.',
-    priceLabel: '450 جنيه',
+    price: 450,
   ),
   StoreProduct(
     id: 'ck-men-home',
@@ -28,6 +28,6 @@ const List<StoreProduct> calvinKleinProducts = <StoreProduct>[
     category: .homewear,
     sizes: 'M - XL',
     description: 'قطع بيت رجالية خفيفة بتصميم بسيط.',
-    priceLabel: '550 جنيه',
+    price: 550,
   ),
 ];

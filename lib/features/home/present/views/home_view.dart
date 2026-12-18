@@ -7,7 +7,6 @@ import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 
 import 'home_deep_link.dart';
 import 'home_sections.dart';
-import 'widgets/home/catalog_scope.dart';
 import 'widgets/home/contact_fab.dart';
 import 'widgets/home/home_app_bar.dart';
 import 'widgets/home/home_body.dart';
@@ -47,47 +46,40 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    return CatalogScope(
-      initialUri: _initialUri,
-      child: Builder(
-        builder: (BuildContext context) {
-          final bool isWide = MediaQuery.sizeOf(context).width >= 700;
-          return Scaffold(
-            floatingActionButton: const ContactFab(),
-            appBar: HomeAppBar(
-              isWide: isWide,
-              onHomeTap: () {
-                _sections.scrollTo(_sections.top);
-              },
-              onBrandsTap: () {
-                _sections.scrollTo(_sections.brands);
-              },
-              onCatalogTap: () {
-                _sections.scrollTo(_sections.catalog);
-              },
-              onContactTap: () {
-                _sections.scrollTo(_sections.contact);
-              },
-            ),
-            body: HomeBody(
-              controller: _scrollController,
-              topKey: _sections.top,
-              brandsKey: _sections.brands,
-              catalogKey: _sections.catalog,
-              contactKey: _sections.contact,
-              onBrowseProducts: () {
-                _sections.scrollTo(_sections.catalog);
-              },
-              onBrandTap: (StoreBrand brand) {
-                context.read<CatalogCubit>().selectBrand(brand);
-                _sections.scrollTo(_sections.catalog);
-              },
-              onCategoryTap: (StoreCategory category) {
-                context.read<CatalogCubit>().selectCategory(category);
-                _sections.scrollTo(_sections.catalog);
-              },
-            ),
-          );
+    final bool isWide = MediaQuery.sizeOf(context).width >= 700;
+    return Scaffold(
+      floatingActionButton: const ContactFab(),
+      appBar: HomeAppBar(
+        isWide: isWide,
+        onHomeTap: () {
+          _sections.scrollTo(_sections.top);
+        },
+        onBrandsTap: () {
+          _sections.scrollTo(_sections.brands);
+        },
+        onCatalogTap: () {
+          _sections.scrollTo(_sections.catalog);
+        },
+        onContactTap: () {
+          _sections.scrollTo(_sections.contact);
+        },
+      ),
+      body: HomeBody(
+        controller: _scrollController,
+        topKey: _sections.top,
+        brandsKey: _sections.brands,
+        catalogKey: _sections.catalog,
+        contactKey: _sections.contact,
+        onBrowseProducts: () {
+          _sections.scrollTo(_sections.catalog);
+        },
+        onBrandTap: (StoreBrand brand) {
+          context.read<CatalogCubit>().selectBrand(brand);
+          _sections.scrollTo(_sections.catalog);
+        },
+        onCategoryTap: (StoreCategory category) {
+          context.read<CatalogCubit>().selectCategory(category);
+          _sections.scrollTo(_sections.catalog);
         },
       ),
     );
