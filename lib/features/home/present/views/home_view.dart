@@ -8,6 +8,7 @@ import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 import 'home_deep_link.dart';
 import 'home_sections.dart';
 import 'widgets/home/catalog_scope.dart';
+import 'widgets/home/contact_fab.dart';
 import 'widgets/home/home_app_bar.dart';
 import 'widgets/home/home_body.dart';
 
@@ -52,6 +53,7 @@ class _HomeViewState extends State<HomeView> {
         builder: (BuildContext context) {
           final bool isWide = MediaQuery.sizeOf(context).width >= 700;
           return Scaffold(
+            floatingActionButton: const ContactFab(),
             appBar: HomeAppBar(
               isWide: isWide,
               onHomeTap: () {
