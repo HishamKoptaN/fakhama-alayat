@@ -97,4 +97,26 @@ void main() {
     final Size cardSize = tester.getSize(find.byType(ProductCard).first);
     expect(cardSize.width, greaterThanOrEqualTo(200));
   });
+
+  testWidgets('قائمة الصفحة تترك مساحة سفلية للزر العائم', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(const FakhamaAlayatApp());
+    await tester.pump();
+
+    final ListView list = tester.widget<ListView>(find.byType(ListView).first);
+    final EdgeInsetsGeometry? padding = list.padding;
+    expect(padding, isNotNull);
+    expect(
+      padding!.resolve(TextDirection.rtl).bottom,
+      greaterThanOrEqualTo(80),
+    );
+  });
 }
