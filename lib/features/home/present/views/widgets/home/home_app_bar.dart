@@ -4,8 +4,10 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:fakhama_alayat/config/store_config.dart';
 import 'package:fakhama_alayat/core/utils/contact_actions.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/favorites_cubit.dart';
 
+import '../dialogs/cart_dialog.dart';
 import '../dialogs/favorites_dialog.dart';
 
 // الشريط العلوي: اسم المحل وروابط أقسام الصفحة وزر فيسبوك.
@@ -44,6 +46,25 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           TextButton(onPressed: onCatalogTap, child: const Text('الكتالوج')),
           TextButton(onPressed: onContactTap, child: const Text('تواصل معنا')),
         ],
+        IconButton(
+          tooltip: 'السلة',
+          onPressed: () {
+            showCartDialog(context);
+          },
+          icon: BlocBuilder<CartCubit, Map<String, int>>(
+            builder: (BuildContext context, Map<String, int> items) {
+              int count = 0;
+              for (final int quantity in items.values) {
+                count += quantity;
+              }
+              return Badge(
+                isLabelVisible: count > 0,
+                label: Text('$count'),
+                child: const FaIcon(FontAwesomeIcons.cartShopping),
+              );
+            },
+          ),
+        ),
         IconButton(
           tooltip: 'المفضلة',
           onPressed: () {
