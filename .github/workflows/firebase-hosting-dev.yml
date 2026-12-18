@@ -1,15 +1,14 @@
-name: Deploy Web to Firebase Hosting (dev)
+name: Deploy Web to Firebase Hosting
 
 # يحتاج السر FIREBASE_SERVICE_ACCOUNT_FAKHAMA_ALAYAT_DEV في إعدادات المستودع
 # (service account لمشروع fakhama-alayat-dev صلاحية Firebase Hosting Admin).
 
 on:
   push:
-    branches: [dev]
   workflow_dispatch:
 
 concurrency:
-  group: firebase-hosting-dev
+  group: firebase-hosting-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -33,16 +32,34 @@ jobs:
       - name: Skip notice
         if: steps.firebase-secret.outputs.present != 'true'
         run: echo "::warning::FIREBASE_SERVICE_ACCOUNT_FAKHAMA_ALAYAT_DEV غير مضاف إلى أسرار المستودع؛ تم تخطي النشر إلى Firebase Hosting."
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        if: steps.firebase-secret.outputs.present == 'true'
+      - name: Compute preview channel
+        id: preview
+        if: github.ref_name != 'dev'
+        shell: bash
+        run: |
+          channel=$(echo "${GITHUB_REF_NAME}" | tr '/_' '--' | tr '[:upper:]' '[:lower:]' | cut -c1-30 | sed 's/-*$//')
+          echo "id=$channel" >> "$GITHUB_OUTPUT"
+      - name: Deploy live (dev)
+        if: github.ref_name == 'dev' && steps.firebase-secret.outputs.present == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FAKHAMA_ALAYAT_DEV }}
           projectId: fakhama-alayat-dev
           target: dev
           channelId: live
+      - name: Deploy preview (branches)
+        if: github.ref_name != 'dev' && steps.firebase-secret.outputs.present == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FAKHAMA_ALAYAT_DEV }}
+          projectId: fakhama-alayat-dev
+          target: dev
+          channelId: ${{ steps.preview.outputs.id }}
+          expires: 7d
       - name: Verify deployed site
-        if: steps.firebase-secret.outputs.present == 'true'
+        if: github.ref_name == 'dev' && steps.firebase-secret.outputs.present == 'true'
         shell: bash
         run: |
           for attempt in {1..6}; do
