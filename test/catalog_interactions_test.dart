@@ -219,6 +219,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('سلة الطلبات'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsOneWidget);
     expect(find.text('بوكسر قطن رجالي'), findsWidgets);
   });
 }

@@ -3,25 +3,40 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:fakhama_alayat/core/utils/contact_actions.dart';
-import 'package:fakhama_alayat/features/home/data/catalog_data.dart';
-import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
 
-// فتح نافذة السلة من أي مكان داخل التطبيق.
+import 'cart_items_view.dart';
+import 'cart_sheet.dart';
+
+// فتح السلة: ورقة سفلية على الموبايل وحوار على الشاشات الواسعة.
 void showCartDialog(BuildContext context) {
+  final CartCubit cubit = context.read<CartCubit>();
+  if (MediaQuery.sizeOf(context).width < 600) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext sheetContext) {
+        return BlocProvider<CartCubit>.value(
+          value: cubit,
+          child: const CartSheet(),
+        );
+      },
+    );
+    return;
+  }
   showDialog<void>(
     context: context,
     builder: (BuildContext dialogContext) {
       // النافذة مسار جديد خارج شجرة الصفحة، فنمرر الكيوبت صراحة.
       return BlocProvider<CartCubit>.value(
-        value: context.read<CartCubit>(),
+        value: cubit,
         child: const CartDialog(),
       );
     },
   );
 }
 
-// عرض محتوى السلة وتعديل الكميات وإرسال الطلب.
+// حوار السلة على الشاشات الواسعة.
 class CartDialog extends StatelessWidget {
   const CartDialog({super.key});
 
@@ -33,36 +48,7 @@ class CartDialog extends StatelessWidget {
           title: const Text('سلة الطلبات'),
           content: SizedBox(
             width: 380,
-            child: items.isEmpty
-                ? const Text(
-                    'السلة فارغة. أضف منتجات من نافذة تفاصيل أي منتج.',
-                  )
-                : Column(
-                    mainAxisSize: .min,
-                    children: <Widget>[
-                      ListView(
-                        shrinkWrap: true,
-                        children: <Widget>[
-                          for (final MapEntry<String, int> entry
-                              in items.entries)
-                            _CartTile(
-                              productId: entry.key,
-                              quantity: entry.value,
-                            ),
-                        ],
-                      ),
-                      if (cartTotal(items) != null) ...<Widget>[
-                        const SizedBox(height: 8),
-                        Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: Text(
-                            'الإجمالي التقديري: ${cartTotal(items)!.toStringAsFixed(0)} جنيه',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
+            child: SingleChildScrollView(child: CartItemsView(items: items)),
           ),
           actions: <Widget>[
             TextButton(
@@ -90,51 +76,6 @@ class CartDialog extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-}
-
-// بند منتج واحد داخل السلة مع التحكم في كميته.
-class _CartTile extends StatelessWidget {
-  const _CartTile({required this.productId, required this.quantity});
-
-  final String productId;
-  final int quantity;
-
-  @override
-  Widget build(BuildContext context) {
-    final StoreProduct? product = productById(productId);
-    final CartCubit cubit = context.read<CartCubit>();
-    return ListTile(
-      contentPadding: .zero,
-      title: Text(product?.name ?? productId),
-      subtitle: Text('الكمية: $quantity'),
-      trailing: Row(
-        mainAxisSize: .min,
-        children: <Widget>[
-          IconButton(
-            tooltip: 'تقليل',
-            onPressed: () {
-              cubit.decrement(productId);
-            },
-            icon: const FaIcon(FontAwesomeIcons.minus),
-          ),
-          IconButton(
-            tooltip: 'زيادة',
-            onPressed: () {
-              cubit.add(productId);
-            },
-            icon: const FaIcon(FontAwesomeIcons.plus),
-          ),
-          IconButton(
-            tooltip: 'إزالة',
-            onPressed: () {
-              cubit.remove(productId);
-            },
-            icon: const FaIcon(FontAwesomeIcons.trashCan),
-          ),
-        ],
-      ),
     );
   }
 }
