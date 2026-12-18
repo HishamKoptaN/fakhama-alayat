@@ -24,6 +24,13 @@ void main() {
 
     await reloaded.remove('p1');
     expect(reloaded.state.containsKey('p1'), isFalse);
+
+    await reloaded.clear();
+    expect(reloaded.state, isEmpty);
+
+    final CartCubit afterClear = CartCubit();
+    await afterClear.load();
+    expect(afterClear.state, isEmpty);
   });
 
   test('رسالة الطلب تضم أسماء المنتجات والكميات', () {
