@@ -51,7 +51,8 @@ class HomeBody extends StatelessWidget {
               // صفحة واحدة قصيرة: بناء كل الأقسام من الأول حتى يعمل التمرير للأقسام البعيدة.
               scrollCacheExtent: const ScrollCacheExtent.pixels(8000),
               controller: controller,
-              padding: .all(16.r),
+              // مساحة سفلية إضافية حتى لا يغطي الزر العائم آخر أسطر الفوتر.
+              padding: EdgeInsetsDirectional.fromSTEB(16.r, 16.r, 16.r, 96.r),
               children: <Widget>[
                 const PreviewBanner(),
                 SizedBox(height: 12.h),
