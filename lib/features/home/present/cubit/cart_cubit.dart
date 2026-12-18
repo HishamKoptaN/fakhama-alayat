@@ -80,7 +80,21 @@ class CartCubit extends Cubit<Map<String, int>> {
   }
 }
 
-// رسالة طلب واتساب من محتوى السلة الحالي.String cartOrderMessage(Map<String, int> items) {
+// إجمالي السلة بالجنيه، أو null إذا كان أي منتج بلا سعر.
+num? cartTotal(Map<String, int> items) {
+  num total = 0;
+  for (final MapEntry<String, int> entry in items.entries) {
+    final num? price = productById(entry.key)?.price;
+    if (price == null) {
+      return null;
+    }
+    total += price * entry.value;
+  }
+  return total;
+}
+
+// رسالة طلب واتساب من محتوى السلة الحالي.
+String cartOrderMessage(Map<String, int> items) {
   final StringBuffer buffer = StringBuffer('أهلاً فخامة العياط، عايز أطلب:\n');
   int index = 1;
   for (final MapEntry<String, int> entry in items.entries) {

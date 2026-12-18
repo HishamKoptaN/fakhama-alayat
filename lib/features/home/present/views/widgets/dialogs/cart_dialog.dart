@@ -37,14 +37,30 @@ class CartDialog extends StatelessWidget {
                 ? const Text(
                     'السلة فارغة. أضف منتجات من نافذة تفاصيل أي منتج.',
                   )
-                : ListView(
-                    shrinkWrap: true,
+                : Column(
+                    mainAxisSize: .min,
                     children: <Widget>[
-                      for (final MapEntry<String, int> entry in items.entries)
-                        _CartTile(
-                          productId: entry.key,
-                          quantity: entry.value,
+                      ListView(
+                        shrinkWrap: true,
+                        children: <Widget>[
+                          for (final MapEntry<String, int> entry
+                              in items.entries)
+                            _CartTile(
+                              productId: entry.key,
+                              quantity: entry.value,
+                            ),
+                        ],
+                      ),
+                      if (cartTotal(items) != null) ...<Widget>[
+                        const SizedBox(height: 8),
+                        Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: Text(
+                            'الإجمالي التقديري: ${cartTotal(items)!.toStringAsFixed(0)} جنيه',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
                         ),
+                      ],
                     ],
                   ),
           ),

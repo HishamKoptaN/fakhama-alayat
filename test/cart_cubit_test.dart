@@ -33,4 +33,12 @@ void main() {
     expect(message, contains('بوكسر قطن رجالي'));
     expect(message, contains('2'));
   });
+
+  test('إجمالي السلة يُحسب عند توفر الأسعار', () {
+    expect(cartTotal(<String, int>{'cottonil-men-boxer': 2}), 150);
+    expect(
+      cartTotal(<String, int>{'cottonil-men-boxer': 1, 'unknown': 1}),
+      isNull,
+    );
+  });
 }
