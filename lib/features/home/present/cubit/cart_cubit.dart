@@ -64,6 +64,12 @@ class CartCubit extends Cubit<Map<String, int>> {
     await _save();
   }
 
+  // إفراغ السلة بالكامل.
+  Future<void> clear() async {
+    emit(<String, int>{});
+    await _save();
+  }
+
   void _update(String productId, int quantity) {
     final Map<String, int> next = Map<String, int>.of(state);
     if (quantity <= 0) {

@@ -2,20 +2,24 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:fakhama_alayat/config/store_config.dart';
 
-// فتح رابط خارجي في المتصفح أو التطبيق المناسب.
-Future<void> openExternalUrl(String url) async {
-  await launchUrl(Uri.parse(url), mode: .externalApplication);
+// فتح رابط خارجي في المتصفح أو التطبيق المناسب، مع تقرير نجاح الإطلاق.
+Future<bool> openExternalUrl(String url) async {
+  try {
+    return await launchUrl(Uri.parse(url), mode: .externalApplication);
+  } catch (_) {
+    return false;
+  }
 }
 
 // فتح صفحة فيسبوك الرسمية للمحل.
-void openFacebook() {
-  openExternalUrl(StoreConfig.facebookUrl);
+Future<void> openFacebook() async {
+  await openExternalUrl(StoreConfig.facebookUrl);
 }
 
 // فتح الواتساب على رقم المحل، مع رسالة جاهزة اختيارية.
-void openWhatsApp({String? message}) {
+Future<void> openWhatsApp({String? message}) async {
   if (!StoreConfig.hasWhatsApp) {
-    openFacebook();
+    await openFacebook();
     return;
   }
   final String number = StoreConfig.whatsappNumber;
@@ -23,14 +27,20 @@ void openWhatsApp({String? message}) {
   if (message != null && message.isNotEmpty) {
     url = '$url?text=${Uri.encodeComponent(message)}';
   }
-  openExternalUrl(url);
+  final bool opened = await openExternalUrl(url);
+  if (!opened) {
+    await openFacebook();
+  }
 }
 
 // فتح طلب الاتصال برقم المحل عند توفره.
-void openPhone() {
+Future<void> openPhone() async {
   if (!StoreConfig.hasPhone) {
-    openFacebook();
+    await openFacebook();
     return;
   }
-  openExternalUrl('tel:${StoreConfig.phoneNumber}');
+  final bool opened = await openExternalUrl('tel:${StoreConfig.phoneNumber}');
+  if (!opened) {
+    await openFacebook();
+  }
 }

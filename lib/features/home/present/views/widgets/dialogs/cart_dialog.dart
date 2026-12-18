@@ -71,6 +71,13 @@ class CartDialog extends StatelessWidget {
               },
               child: const Text('إغلاق'),
             ),
+            if (items.isNotEmpty)
+              TextButton(
+                onPressed: () {
+                  context.read<CartCubit>().clear();
+                },
+                child: const Text('مسح السلة'),
+              ),
             FilledButton.icon(
               onPressed: items.isEmpty
                   ? null
