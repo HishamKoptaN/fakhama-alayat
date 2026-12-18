@@ -10,7 +10,7 @@ const List<StoreProduct> diceProducts = <StoreProduct>[
     category: .men,
     sizes: 'M - 2XL',
     description: 'بوكسر دايس عملي بقصّة مريحة.',
-    priceLabel: '85 جنيه',
+    price: 85,
   ),
   StoreProduct(
     id: 'dice-men-pajama',
@@ -19,7 +19,7 @@ const List<StoreProduct> diceProducts = <StoreProduct>[
     category: .homewear,
     sizes: 'M - 2XL',
     description: 'بيجاما رجالية خفيفة للبيت والنوم.',
-    priceLabel: '399 جنيه',
+    price: 399,
   ),
   StoreProduct(
     id: 'dice-women-pajama',
@@ -28,7 +28,7 @@ const List<StoreProduct> diceProducts = <StoreProduct>[
     category: .women,
     sizes: 'M - 2XL',
     description: 'بيجاما حريمي شبابية بخامة مريحة.',
-    priceLabel: '379 جنيه',
+    price: 379,
   ),
   StoreProduct(
     id: 'dice-kids-boxer',
@@ -37,7 +37,7 @@ const List<StoreProduct> diceProducts = <StoreProduct>[
     category: .kids,
     sizes: 'حسب السن',
     description: 'بوكسر أطفال قطن بألوان مختلفة.',
-    priceLabel: '55 جنيه',
+    price: 55,
   ),
   StoreProduct(
     id: 'dice-women-winter',
@@ -46,6 +46,6 @@ const List<StoreProduct> diceProducts = <StoreProduct>[
     category: .winter,
     sizes: 'M - 2XL',
     description: 'دفاية حريمي ثقيلة لأيام الشتاء الباردة.',
-    priceLabel: '499 جنيه',
+    price: 499,
   ),
 ];

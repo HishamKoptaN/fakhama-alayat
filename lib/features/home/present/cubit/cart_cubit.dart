@@ -80,8 +80,7 @@ class CartCubit extends Cubit<Map<String, int>> {
   }
 }
 
-// رسالة طلب واتساب من محتوى السلة الحالي.
-String cartOrderMessage(Map<String, int> items) {
+// رسالة طلب واتساب من محتوى السلة الحالي.String cartOrderMessage(Map<String, int> items) {
   final StringBuffer buffer = StringBuffer('أهلاً فخامة العياط، عايز أطلب:\n');
   int index = 1;
   for (final MapEntry<String, int> entry in items.entries) {
