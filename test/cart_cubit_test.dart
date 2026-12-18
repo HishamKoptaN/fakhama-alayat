@@ -1,0 +1,36 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
+
+void main() {
+  test('إضافة المنتجات وتعديل الكميات تُحفظ بين الزيارات', () async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final CartCubit cubit = CartCubit();
+    await cubit.load();
+    expect(cubit.state, isEmpty);
+
+    await cubit.add('p1');
+    await cubit.add('p1');
+    await cubit.add('p2');
+    expect(cubit.state, <String, int>{'p1': 2, 'p2': 1});
+    expect(cubit.totalQuantity, 3);
+
+    final CartCubit reloaded = CartCubit();
+    await reloaded.load();
+    expect(reloaded.state, <String, int>{'p1': 2, 'p2': 1});
+
+    await reloaded.decrement('p1');
+    expect(reloaded.state['p1'], 1);
+
+    await reloaded.remove('p1');
+    expect(reloaded.state.containsKey('p1'), isFalse);
+  });
+
+  test('رسالة الطلب تضم أسماء المنتجات والكميات', () {
+    final String message = cartOrderMessage(<String, int>{
+      'cottonil-men-boxer': 2,
+    });
+    expect(message, contains('بوكسر قطن رجالي'));
+    expect(message, contains('2'));
+  });
+}
