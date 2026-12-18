@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fakhama_alayat/features/home/present/views/widgets/cards/product_card.dart';
 import 'package:fakhama_alayat/main.dart';
 
 void main() {
@@ -69,5 +70,31 @@ void main() {
     expect(find.text('فخامة العياط'), findsWidgets);
     expect(find.text('ماركاتنا'), findsOneWidget);
     expect(find.textContaining('Cottonil | DICE | Calvin Klein'), findsWidgets);
+  });
+
+  testWidgets('شبكة المنتجات تعطي البطاقات عرضاً مريحاً على الشاشات الضيقة', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(693, 679);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      const FakhamaAlayatApp(designSize: Size(800, 600)),
+    );
+    await tester.pump();
+
+    await tester.scrollUntilVisible(
+      find.text('الكتالوج'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    final Size cardSize = tester.getSize(find.byType(ProductCard).first);
+    expect(cardSize.width, greaterThanOrEqualTo(200));
   });
 }
