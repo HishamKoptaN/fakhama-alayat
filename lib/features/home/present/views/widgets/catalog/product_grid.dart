@@ -31,7 +31,7 @@ class ProductGrid extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       itemCount: products.length,
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 230.w,
+        maxCrossAxisExtent: 280.w,
         mainAxisExtent: 448.h,
         crossAxisSpacing: 12.w,
         mainAxisSpacing: 12.h,
