@@ -28,9 +28,12 @@ class CatalogSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: .start,
       children: <Widget>[
-        Row(
+        Wrap(
+          alignment: .spaceBetween,
+          crossAxisAlignment: .center,
+          spacing: 8.w,
           children: <Widget>[
-            Expanded(child: Text('الكتالوج', style: textTheme.headlineSmall)),
+            Text('الكتالوج', style: textTheme.headlineSmall),
             Text(
               'منتجات ظاهرة: ${products.length}',
               style: textTheme.bodyMedium?.copyWith(color: scheme.secondary),
