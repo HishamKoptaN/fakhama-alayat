@@ -12,6 +12,7 @@ class StoreProduct {
     required this.sizes,
     required this.description,
     this.price,
+    this.imageUrl,
   });
 
   // بناء منتج من عنصر داخل ملف بيانات المنتجات.
@@ -24,6 +25,7 @@ class StoreProduct {
       sizes: json['sizes'] as String,
       description: json['description'] as String,
       price: json['price'] as num?,
+      imageUrl: json['imageUrl'] as String?,
     );
   }
 
@@ -36,6 +38,9 @@ class StoreProduct {
 
   // سعر المنتج بالجنيه إن توفر؛ يظهر منسقاً ويُحسب به إجمالي السلة.
   final num? price;
+
+  // رابط صورة المنتج (وسائط Cloudinary) إن توفرت.
+  final String? imageUrl;
 
   String? get priceLabel {
     if (price == null) {

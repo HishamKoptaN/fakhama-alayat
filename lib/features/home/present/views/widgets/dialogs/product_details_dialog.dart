@@ -10,6 +10,7 @@ import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart'
 import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
 
 import '../cards/category_icon.dart';
+import '../cards/product_image.dart';
 import 'add_to_cart_button.dart';
 import 'product_share_button.dart';
 
@@ -42,6 +43,8 @@ class ProductDetailsDialog extends StatelessWidget {
         mainAxisSize: .min,
         crossAxisAlignment: .start,
         children: <Widget>[
+          ProductImage(product: product, height: 140),
+          SizedBox(height: 10.h),
           Row(
             children: <Widget>[
               FaIcon(iconForCategory(product.category), color: scheme.primary),
