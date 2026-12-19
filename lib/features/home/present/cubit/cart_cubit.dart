@@ -99,8 +99,8 @@ num? cartTotal(Map<String, int> items) {
   return total;
 }
 
-// رسالة طلب واتساب من محتوى السلة الحالي.
-String cartOrderMessage(Map<String, int> items) {
+// رسالة طلب واتساب من محتوى السلة الحالي مع ملاحظة اختيارية.
+String cartOrderMessage(Map<String, int> items, {String note = ''}) {
   final StringBuffer buffer = StringBuffer('أهلاً فخامة العياط، عايز أطلب:\n');
   int index = 1;
   for (final MapEntry<String, int> entry in items.entries) {
@@ -109,6 +109,10 @@ String cartOrderMessage(Map<String, int> items) {
     final String brand = product == null ? '' : product.brand.latinLabel;
     buffer.writeln('$index) $name - $brand - الكمية: ${entry.value}');
     index++;
+  }
+  final String trimmedNote = note.trim();
+  if (trimmedNote.isNotEmpty) {
+    buffer.writeln('ملاحظة: $trimmedNote');
   }
   final num? total = cartTotal(items);
   if (total != null) {

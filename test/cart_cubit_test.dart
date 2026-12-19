@@ -42,6 +42,14 @@ void main() {
     expect(message, contains('150'));
   });
 
+  test('رسالة الطلب تضم الملاحظة عند كتابتها', () {
+    final String message = cartOrderMessage(
+      <String, int>{'cottonil-men-boxer': 1},
+      note: '  مصر  ',
+    );
+    expect(message, contains('ملاحظة: مصر'));
+  });
+
   test('إجمالي السلة يُحسب عند توفر الأسعار', () {
     expect(cartTotal(<String, int>{'cottonil-men-boxer': 2}), 150);
     expect(
