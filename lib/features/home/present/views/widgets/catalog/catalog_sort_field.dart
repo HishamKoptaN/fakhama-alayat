@@ -36,9 +36,13 @@ class CatalogSortField extends StatelessWidget {
         children: <Widget>[
           FaIcon(FontAwesomeIcons.sort, size: 14.r, color: scheme.primary),
           SizedBox(width: 6.w),
-          Text(
-            'الترتيب: ${sort.arabicLabel}',
-            style: Theme.of(context).textTheme.bodyMedium,
+          Flexible(
+            child: Text(
+              'الترتيب: ${sort.arabicLabel}',
+              maxLines: 1,
+              overflow: .ellipsis,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
           ),
         ],
       ),
