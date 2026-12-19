@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:fakhama_alayat/config/brand_gradient.dart';
+
 import 'hero_texts.dart';
 
 // قسم البطل أعلى الصفحة: اللوجو بجانب النصوص في الشاشات الواسعة وتحتهما في الموبايل.
@@ -20,7 +22,8 @@ class HeroSection extends StatelessWidget {
   }
 
   Widget _buildHero(BuildContext context, bool isWide) {
-    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final BrandGradient brandGradient =
+        Theme.of(context).extension<BrandGradient>() ?? BrandGradient.brand;
     final Widget logo = ClipRRect(
       borderRadius: .circular(16.r),
       child: Image.asset('assets/logo.jpg', height: 170.h, fit: .cover),
@@ -36,7 +39,7 @@ class HeroSection extends StatelessWidget {
         gradient: LinearGradient(
           begin: .topRight,
           end: .bottomLeft,
-          colors: <Color>[scheme.primary, scheme.secondary],
+          colors: <Color>[brandGradient.start, brandGradient.end],
         ),
       ),
       child: isWide

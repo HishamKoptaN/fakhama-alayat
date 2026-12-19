@@ -48,6 +48,8 @@ class FakhamaAlayatApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             title: StoreConfig.storeName,
             theme: buildAppTheme(),
+            darkTheme: buildAppDarkTheme(),
+            themeMode: ThemeMode.system,
             locale: const Locale('ar'),
             supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
             localizationsDelegates: const <LocalizationsDelegate<dynamic>>[

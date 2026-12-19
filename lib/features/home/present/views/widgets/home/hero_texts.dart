@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import 'package:fakhama_alayat/config/brand_gradient.dart';
 import 'package:fakhama_alayat/config/store_config.dart';
 import 'package:fakhama_alayat/core/utils/contact_actions.dart';
 
@@ -20,6 +21,9 @@ class HeroTexts extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
     final ColorScheme scheme = Theme.of(context).colorScheme;
+    final BrandGradient brandGradient =
+        Theme.of(context).extension<BrandGradient>() ?? BrandGradient.brand;
+    final Color onGradient = brandGradient.onColor;
     return Column(
       crossAxisAlignment: isWide ? .start : .center,
       mainAxisSize: .min,
@@ -27,19 +31,19 @@ class HeroTexts extends StatelessWidget {
         Text(
           StoreConfig.storeName,
           textAlign: .center,
-          style: textTheme.displaySmall?.copyWith(color: scheme.onPrimary),
+          style: textTheme.displaySmall?.copyWith(color: onGradient),
         ),
         SizedBox(height: 6.h),
         Text(
           StoreConfig.tagline,
           textAlign: .center,
-          style: textTheme.titleLarge?.copyWith(color: scheme.onPrimary),
+          style: textTheme.titleLarge?.copyWith(color: onGradient),
         ),
         SizedBox(height: 10.h),
         Text(
           'ملابس داخلية وبيتي من قطنيل ودايس وكالفن كلاين للأسرة كلها، من قلب العياط.',
           textAlign: .center,
-          style: textTheme.bodyLarge?.copyWith(color: scheme.onPrimary),
+          style: textTheme.bodyLarge?.copyWith(color: onGradient),
         ),
         SizedBox(height: 12.h),
         Chip(
@@ -68,8 +72,8 @@ class HeroTexts extends StatelessWidget {
                 openFacebook();
               },
               style: OutlinedButton.styleFrom(
-                foregroundColor: scheme.onPrimary,
-                side: BorderSide(color: scheme.onPrimary),
+                foregroundColor: onGradient,
+                side: BorderSide(color: onGradient),
               ),
               icon: const FaIcon(FontAwesomeIcons.facebook),
               label: const Text('فيسبوك'),
