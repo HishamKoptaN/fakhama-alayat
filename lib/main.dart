@@ -4,12 +4,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'config/app_theme.dart';
 import 'config/store_config.dart';
+import 'features/home/data/catalog_data.dart';
 import 'features/home/present/cubit/theme_mode_cubit.dart';
 import 'features/home/present/views/home_view.dart';
 import 'features/home/present/views/widgets/home/catalog_scope.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await loadCatalog();
   final view = WidgetsBinding.instance.platformDispatcher.views.first;
   final Size logicalSize = view.physicalSize / view.devicePixelRatio;
   runApp(FakhamaAlayatApp(designSize: designSizeFor(logicalSize)));
