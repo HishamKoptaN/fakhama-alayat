@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 
 import '../cards/product_card.dart';
 import '../dialogs/product_details_dialog.dart';
@@ -19,9 +22,20 @@ class ProductGrid extends StatelessWidget {
       return Card(
         child: Padding(
           padding: .all(20.r),
-          child: Text(
-            'لا توجد منتجات مطابقة للفلاتر الحالية. جرّب مسح الفلاتر أو تغيير كلمة البحث.',
-            style: textTheme.bodyLarge,
+          child: Column(
+            crossAxisAlignment: .start,
+            children: <Widget>[
+              Text(
+                'لا توجد منتجات مطابقة للفلاتر الحالية. جرّب مسح الفلاتر أو تغيير كلمة البحث.',
+                style: textTheme.bodyLarge,
+              ),
+              SizedBox(height: 8.h),
+              TextButton.icon(
+                onPressed: context.read<CatalogCubit>().clearFilters,
+                icon: const FaIcon(FontAwesomeIcons.xmark),
+                label: const Text('عرض كل المنتجات'),
+              ),
+            ],
           ),
         ),
       );

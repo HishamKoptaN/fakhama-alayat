@@ -222,4 +222,27 @@ void main() {
     expect(find.byType(BottomSheet), findsOneWidget);
     expect(find.text('بوكسر قطن رجالي'), findsWidgets);
   });
+
+  testWidgets('زر عرض كل المنتجات يعيد الكتالوج بعد بحث بلا نتائج', (
+    WidgetTester tester,
+  ) async {
+    await pumpHome(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('الكتالوج'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'كلمة غير موجودة');
+    await tester.pumpAndSettle();
+
+    expect(find.text('عرض كل المنتجات'), findsOneWidget);
+
+    await tester.tap(find.text('عرض كل المنتجات'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('بوكسر قطن رجالي'), findsOneWidget);
+  });
 }
