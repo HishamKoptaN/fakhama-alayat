@@ -18,7 +18,7 @@ class ProductCardHeader extends StatelessWidget {
     final TextTheme textTheme = Theme.of(context).textTheme;
     final ColorScheme scheme = Theme.of(context).colorScheme;
     return Container(
-      height: 76.h,
+      height: 76.h * MediaQuery.textScalerOf(context).scale(1),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: .topRight,
@@ -37,6 +37,8 @@ class ProductCardHeader extends StatelessWidget {
           SizedBox(height: 4.h),
           Text(
             product.brand.latinLabel,
+            maxLines: 1,
+            overflow: .ellipsis,
             style: textTheme.labelLarge?.copyWith(color: scheme.onPrimary),
           ),
         ],

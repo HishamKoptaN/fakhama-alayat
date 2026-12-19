@@ -32,7 +32,8 @@ class ProductGrid extends StatelessWidget {
       itemCount: products.length,
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 280.w,
-        mainAxisExtent: 448.h,
+        // ارتفاع البطاقة يتسع بتكبير خط النظام حتى لا تُقص النصوص.
+        mainAxisExtent: 448.h * MediaQuery.textScalerOf(context).scale(1),
         crossAxisSpacing: 12.w,
         mainAxisSpacing: 12.h,
       ),
