@@ -33,12 +33,13 @@ void main() {
     expect(afterClear.state, isEmpty);
   });
 
-  test('رسالة الطلب تضم أسماء المنتجات والكميات', () {
+  test('رسالة الطلب تضم أسماء المنتجات والكميات والإجمالي', () {
     final String message = cartOrderMessage(<String, int>{
       'cottonil-men-boxer': 2,
     });
     expect(message, contains('بوكسر قطن رجالي'));
     expect(message, contains('2'));
+    expect(message, contains('150'));
   });
 
   test('إجمالي السلة يُحسب عند توفر الأسعار', () {
