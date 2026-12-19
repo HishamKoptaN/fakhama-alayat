@@ -16,4 +16,13 @@ void main() {
     }
     expect(products.first.id, 'cottonil-men-boxer');
   });
+
+  test('حقل الصورة الاختياري يُقرأ من JSON', () {
+    final List<StoreProduct> products = parseCatalog(
+      '[{"id":"p1","name":"منتج","brand":"dice","category":"men",'
+      '"sizes":"M","description":"وصف",'
+      '"imageUrl":"https://res.cloudinary.com/demo.jpg"}]',
+    );
+    expect(products.single.imageUrl, 'https://res.cloudinary.com/demo.jpg');
+  });
 }
