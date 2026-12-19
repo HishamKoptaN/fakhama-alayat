@@ -9,6 +9,7 @@ import 'package:fakhama_alayat/features/home/present/cubit/favorites_cubit.dart'
 
 import '../dialogs/cart_dialog.dart';
 import '../dialogs/favorites_dialog.dart';
+import 'theme_mode_button.dart';
 
 // الشريط العلوي: اسم المحل وروابط أقسام الصفحة وزر فيسبوك.
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -40,6 +41,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         style: Theme.of(context).textTheme.titleLarge,
       ),
       actions: <Widget>[
+        const ThemeModeButton(),
         if (isWide) ...<Widget>[
           TextButton(onPressed: onHomeTap, child: const Text('الرئيسية')),
           TextButton(onPressed: onBrandsTap, child: const Text('الماركات')),

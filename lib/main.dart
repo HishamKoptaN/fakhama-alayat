@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'config/app_theme.dart';
 import 'config/store_config.dart';
+import 'features/home/present/cubit/theme_mode_cubit.dart';
 import 'features/home/present/views/home_view.dart';
 import 'features/home/present/views/widgets/home/catalog_scope.dart';
 
@@ -44,18 +46,22 @@ class FakhamaAlayatApp extends StatelessWidget {
       builder: (BuildContext context, Widget? child) {
         return CatalogScope(
           initialUri: initialUri ?? Uri.base,
-          child: MaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: StoreConfig.storeName,
-            theme: buildAppTheme(),
-            darkTheme: buildAppDarkTheme(),
-            themeMode: ThemeMode.system,
-            locale: const Locale('ar'),
-            supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
-            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-              ...GlobalMaterialLocalizations.delegates,
-            ],
-            home: HomeView(initialUri: initialUri),
+          child: BlocBuilder<ThemeModeCubit, ThemeMode>(
+            builder: (BuildContext context, ThemeMode mode) {
+              return MaterialApp(
+                debugShowCheckedModeBanner: false,
+                title: StoreConfig.storeName,
+                theme: buildAppTheme(),
+                darkTheme: buildAppDarkTheme(),
+                themeMode: mode,
+                locale: const Locale('ar'),
+                supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
+                localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+                  ...GlobalMaterialLocalizations.delegates,
+                ],
+                home: HomeView(initialUri: initialUri),
+              );
+            },
           ),
         );
       },
