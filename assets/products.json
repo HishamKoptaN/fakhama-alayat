@@ -1,0 +1,119 @@
+[
+  {
+    "id": "cottonil-men-boxer",
+    "name": "بوكسر قطن رجالي",
+    "brand": "cottonil",
+    "category": "men",
+    "sizes": "M - 3XL",
+    "description": "بوكسر رجالي قطن مريح للاستخدام اليومي.",
+    "price": 75
+  },
+  {
+    "id": "cottonil-men-vest",
+    "name": "فانلة داخلي رجالي",
+    "brand": "cottonil",
+    "category": "men",
+    "sizes": "M - 3XL",
+    "description": "فانلة قطن داخلية خفيفة تحت الملابس.",
+    "price": 65
+  },
+  {
+    "id": "cottonil-women-pajama",
+    "name": "طقم بيجاما حريمي قطن",
+    "brand": "cottonil",
+    "category": "homewear",
+    "sizes": "M - 2XL",
+    "description": "بيجاما حريمي قطن بخامة ناعمة للبيت.",
+    "price": 350
+  },
+  {
+    "id": "cottonil-kids-set",
+    "name": "طقم أطفال قطن داخلي",
+    "brand": "cottonil",
+    "category": "kids",
+    "sizes": "حسب السن",
+    "description": "طقم قطن للأطفال مريح على الجلد.",
+    "price": 180
+  },
+  {
+    "id": "cottonil-men-winter",
+    "name": "طقم دفاية رجالي شتوي",
+    "brand": "cottonil",
+    "category": "winter",
+    "sizes": "M - 3XL",
+    "description": "دفاية شتوية ثقيلة للبرد الشديد.",
+    "price": 450
+  },
+  {
+    "id": "dice-men-boxer",
+    "name": "بوكسر دايس رجالي",
+    "brand": "dice",
+    "category": "men",
+    "sizes": "M - 2XL",
+    "description": "بوكسر دايس عملي بقصّة مريحة.",
+    "price": 85
+  },
+  {
+    "id": "dice-men-pajama",
+    "name": "بيجاما رجالي دايس",
+    "brand": "dice",
+    "category": "homewear",
+    "sizes": "M - 2XL",
+    "description": "بيجاما رجالية خفيفة للبيت والنوم.",
+    "price": 399
+  },
+  {
+    "id": "dice-women-pajama",
+    "name": "بيجاما حريمي دايس",
+    "brand": "dice",
+    "category": "women",
+    "sizes": "M - 2XL",
+    "description": "بيجاما حريمي شبابية بخامة مريحة.",
+    "price": 379
+  },
+  {
+    "id": "dice-kids-boxer",
+    "name": "بوكسر أطفال دايس",
+    "brand": "dice",
+    "category": "kids",
+    "sizes": "حسب السن",
+    "description": "بوكسر أطفال قطن بألوان مختلفة.",
+    "price": 55
+  },
+  {
+    "id": "dice-women-winter",
+    "name": "دفاية حريمي شتوية",
+    "brand": "dice",
+    "category": "winter",
+    "sizes": "M - 2XL",
+    "description": "دفاية حريمي ثقيلة لأيام الشتاء الباردة.",
+    "price": 499
+  },
+  {
+    "id": "ck-men-boxer-waistband",
+    "name": "بوكسر كالفن كلاين بحزام مطبوع",
+    "brand": "calvinKlein",
+    "category": "men",
+    "sizes": "M - XL",
+    "description": "بوكسر رجالي بحزام مطبوع وقصّة عصرية.",
+    "price": 250
+  },
+  {
+    "id": "ck-men-boxer-pack",
+    "name": "طقم بوكسرات كالفن كلاين",
+    "brand": "calvinKlein",
+    "category": "men",
+    "sizes": "M - XL",
+    "description": "طقم بوكسرات رجالي بأكثر من قطعة.",
+    "price": 450
+  },
+  {
+    "id": "ck-men-home",
+    "name": "ملابس بيت كالفن كلاين",
+    "brand": "calvinKlein",
+    "category": "homewear",
+    "sizes": "M - XL",
+    "description": "قطع بيت رجالية خفيفة بتصميم بسيط.",
+    "price": 550
+  }
+]

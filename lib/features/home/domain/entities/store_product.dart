@@ -14,6 +14,19 @@ class StoreProduct {
     this.price,
   });
 
+  // بناء منتج من عنصر داخل ملف بيانات المنتجات.
+  factory StoreProduct.fromJson(Map<String, dynamic> json) {
+    return StoreProduct(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      brand: StoreBrand.values.byName(json['brand'] as String),
+      category: StoreCategory.values.byName(json['category'] as String),
+      sizes: json['sizes'] as String,
+      description: json['description'] as String,
+      price: json['price'] as num?,
+    );
+  }
+
   final String id;
   final String name;
   final StoreBrand brand;

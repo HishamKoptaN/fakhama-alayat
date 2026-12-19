@@ -1,16 +1,30 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 
-import 'products/calvin_klein_products.dart';
-import 'products/cottonil_products.dart';
-import 'products/dice_products.dart';
+// كتالوج المحل المحمّل من ملف البيانات، ويُملأ عند بدء التشغيل.
+List<StoreProduct> catalogProducts = <StoreProduct>[];
 
-// كتالوج المحل المبدئي: كل منتجات الماركات الثلاث في قائمة واحدة.
-const List<StoreProduct> catalogProducts = <StoreProduct>[
-  ...cottonilProducts,
-  ...diceProducts,
-  ...calvinKleinProducts,
-];
+// تحليل محتوى ملف بيانات المنتجات إلى قائمة منتجات.
+List<StoreProduct> parseCatalog(String raw) {
+  final List<dynamic> decoded = jsonDecode(raw) as List<dynamic>;
+  return decoded
+      .map(
+        (dynamic item) => StoreProduct.fromJson(item as Map<String, dynamic>),
+      )
+      .toList();
+}
+
+// تحميل المنتجات من ملف assets/products.json عند الإقلاع.
+Future<void> loadCatalog({AssetBundle? bundle}) async {
+  final String raw = await (bundle ?? rootBundle).loadString(
+    'assets/products.json',
+  );
+  catalogProducts = parseCatalog(raw);
+}
 
 // منتج واحد بمعرّفه إن وجد.
 StoreProduct? productById(String id) {
