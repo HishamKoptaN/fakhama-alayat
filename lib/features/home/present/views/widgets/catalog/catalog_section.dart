@@ -6,6 +6,7 @@ import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart'
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 
 import 'catalog_filters.dart';
+import 'catalog_sort_field.dart';
 import 'product_grid.dart';
 
 // قسم الكتالوج كاملاً: عنوان وفلاتر وشبكة منتجات حسب حالة الكيوبت.
@@ -37,6 +38,10 @@ class CatalogSection extends StatelessWidget {
             Text(
               'منتجات ظاهرة: ${products.length}',
               style: textTheme.bodyMedium?.copyWith(color: scheme.secondary),
+            ),
+            CatalogSortField(
+              sort: state.sort,
+              onChanged: context.read<CatalogCubit>().sortBy,
             ),
           ],
         ),
