@@ -5,9 +5,9 @@ import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 
-import 'product_card_header.dart';
-import 'favorite_button.dart';
 import 'product_card_actions.dart';
+import 'favorite_button.dart';
+import 'product_image.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
@@ -30,7 +30,7 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: .stretch,
           children: <Widget>[
-            ProductCardHeader(product: product),
+            ProductImage(product: product),
             Padding(
               padding: .all(10.r),
               child: Column(
