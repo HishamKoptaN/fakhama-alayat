@@ -7,6 +7,7 @@ import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/favorites_cubit.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/theme_mode_cubit.dart';
 
 // يوفّر كيوبت الكتالوج والمفضلة ويزامن حالة الكتالوج مع رابط الصفحة على الويب.
 class CatalogScope extends StatelessWidget {
@@ -47,6 +48,11 @@ class CatalogScope extends StatelessWidget {
         BlocProvider<CartCubit>(
           create: (BuildContext context) {
             return CartCubit()..load();
+          },
+        ),
+        BlocProvider<ThemeModeCubit>(
+          create: (BuildContext context) {
+            return ThemeModeCubit()..load();
           },
         ),
       ],
