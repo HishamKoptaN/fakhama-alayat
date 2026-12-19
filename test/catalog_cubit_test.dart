@@ -82,6 +82,35 @@ void main() {
       );
       expect(result, isEmpty);
     });
+
+    test('ترتيب الاسم يعيد المنتجات أبجدياً', () {
+      final List<StoreProduct> sorted = sortProducts(
+        catalogProducts,
+        CatalogSort.nameAsc,
+      );
+      for (int i = 1; i < sorted.length; i++) {
+        expect(sorted[i - 1].name.compareTo(sorted[i].name) <= 0, isTrue);
+      }
+    });
+
+    test('ترتيب السعر التصاعدي يضع مجهول السعر في النهاية', () {
+      final List<StoreProduct> products = <StoreProduct>[
+        ...catalogProducts,
+        const StoreProduct(
+          id: 'no-price',
+          name: 'بدون سعر',
+          brand: StoreBrand.dice,
+          category: StoreCategory.men,
+          sizes: 'M',
+          description: 'منتج بلا سعر.',
+        ),
+      ];
+      final List<StoreProduct> sorted = sortProducts(
+        products,
+        CatalogSort.priceAsc,
+      );
+      expect(sorted.last.id, 'no-price');
+    });
   });
 
   group('CatalogCubit', () {

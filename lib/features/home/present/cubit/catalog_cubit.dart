@@ -26,6 +26,10 @@ class CatalogCubit extends Cubit<CatalogState> {
   void clearFilters() {
     emit(const CatalogState());
   }
+
+  void sortBy(CatalogSort sort) {
+    emit(state.copyWith(sort: sort));
+  }
 }
 
 // فلترة قائمة منتجات حسب حالة الفلاتر الحالية.
@@ -71,7 +75,34 @@ String _normalizeSearchText(String text) {
       .replaceAll('ئ', 'ي');
 }
 
-// المنتجات المطابقة لفلاتر الكتالوج الحالي.
+// المنتجات المطابقة لفلاتر الكتالوج الحالي مرتبة حسب اختيار المستخدم.
 List<StoreProduct> catalogFilteredProducts(CatalogState state) {
-  return filterProducts(catalogProducts, state);
+  return sortProducts(filterProducts(catalogProducts, state), state.sort);
+}
+
+// ترتيب المنتجات حسب اختيار المستخدم، مع بقاء مجهولة السعر في النهاية.
+List<StoreProduct> sortProducts(
+  List<StoreProduct> products,
+  CatalogSort sort,
+) {
+  final List<StoreProduct> sorted = List<StoreProduct>.of(products);
+  switch (sort) {
+    case .defaultOrder:
+      break;
+    case .nameAsc:
+      sorted.sort(
+        (StoreProduct a, StoreProduct b) => a.name.compareTo(b.name),
+      );
+    case .priceAsc:
+      sorted.sort(
+        (StoreProduct a, StoreProduct b) =>
+            (a.price ?? double.infinity).compareTo(b.price ?? double.infinity),
+      );
+    case .priceDesc:
+      sorted.sort(
+        (StoreProduct a, StoreProduct b) =>
+            (b.price ?? -1).compareTo(a.price ?? -1),
+      );
+  }
+  return sorted;
 }

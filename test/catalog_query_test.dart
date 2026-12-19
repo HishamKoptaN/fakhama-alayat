@@ -43,6 +43,18 @@ void main() {
     expect(const CatalogState(query: 'قطن').hasFilters, isTrue);
   });
 
+  test('ترتيب الكتالوج يُقرأ ويُكتب في الرابط', () {
+    final Uri link = CatalogQuery.write(
+      Uri.parse('https://site.dev/'),
+      const CatalogState(sort: CatalogSort.priceAsc),
+    );
+    expect(link.queryParameters['sort'], 'priceAsc');
+    expect(CatalogQuery.read(link).sort, CatalogSort.priceAsc);
+
+    final Uri cleared = CatalogQuery.write(link, const CatalogState());
+    expect(cleared.queryParameters.containsKey('sort'), isFalse);
+  });
+
   test('كتابة الفلاتر في الرابط ثم إزالتها عند المسح', () {
     final Uri base = Uri.parse('https://site.dev/');
     final Uri filtered = CatalogQuery.write(

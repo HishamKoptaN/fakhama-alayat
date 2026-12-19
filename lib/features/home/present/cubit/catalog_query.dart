@@ -13,6 +13,7 @@ class CatalogQuery {
       brand: _brandByName(params['brand']),
       category: _categoryByName(params['category']),
       query: params['q'] ?? '',
+      sort: _sortByName(params['sort']) ?? CatalogSort.defaultOrder,
     );
   }
 
@@ -24,6 +25,11 @@ class CatalogQuery {
     _setOrRemove(params, 'brand', state.brand?.name);
     _setOrRemove(params, 'category', state.category?.name);
     _setOrRemove(params, 'q', state.query.trim());
+    _setOrRemove(
+      params,
+      'sort',
+      state.sort == CatalogSort.defaultOrder ? null : state.sort.name,
+    );
     return _build(base, params);
   }
 
@@ -86,6 +92,18 @@ class CatalogQuery {
     for (final StoreCategory category in StoreCategory.values) {
       if (category.name == name) {
         return category;
+      }
+    }
+    return null;
+  }
+
+  static CatalogSort? _sortByName(String? name) {
+    if (name == null) {
+      return null;
+    }
+    for (final CatalogSort sort in CatalogSort.values) {
+      if (sort.name == name) {
+        return sort;
       }
     }
     return null;
