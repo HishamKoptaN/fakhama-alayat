@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fakhama_alayat/config/brand_gradient.dart';
 import 'package:fakhama_alayat/main.dart';
 
 void main() {
@@ -18,5 +19,6 @@ void main() {
 
     final BuildContext context = tester.element(find.text('تصفح الكتالوج'));
     expect(Theme.of(context).brightness, Brightness.dark);
+    expect(Theme.of(context).extension<BrandGradient>(), isNotNull);
   });
 }

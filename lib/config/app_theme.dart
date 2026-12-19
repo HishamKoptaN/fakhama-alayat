@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'brand_gradient.dart';
+
 // ألوان مستمدة من لوجو فخامة العياط: أزرق ملكي غامق على خلفية فاتحة.
 final Color _brandBlue = Color(0xFF003DA5);
 final Color _brandSky = Color(0xFF2F6FED);
@@ -37,6 +39,7 @@ ThemeData _buildTheme(Brightness brightness) {
     scaffoldBackgroundColor: surfaceColor,
     textTheme: _buildTextTheme(),
     cardTheme: CardThemeData(elevation: 1, margin: .zero),
+    extensions: <ThemeExtension<dynamic>>[BrandGradient.brand],
     appBarTheme: AppBarTheme(
       backgroundColor: surfaceColor,
       foregroundColor: scheme.primary,
