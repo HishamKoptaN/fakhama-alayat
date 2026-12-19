@@ -110,5 +110,9 @@ String cartOrderMessage(Map<String, int> items) {
     buffer.writeln('$index) $name - $brand - الكمية: ${entry.value}');
     index++;
   }
+  final num? total = cartTotal(items);
+  if (total != null) {
+    buffer.writeln('الإجمالي التقديري: ${total.toStringAsFixed(0)} جنيه');
+  }
   return buffer.toString().trimRight();
 }
