@@ -5,7 +5,8 @@ import 'brand_gradient.dart';
 
 // ألوان مستمدة من لوجو فخامة العياط: أزرق ملكي غامق على خلفية فاتحة.
 final Color _brandBlue = Color(0xFF003DA5);
-final Color _brandSky = Color(0xFF2F6FED);
+final Color _brandSkyReadableLight = Color(0xFF2A63D8);
+final Color _brandSkyReadableDark = Color(0xFF8FB0FA);
 final Color _brandSurface = Color(0xFFF4F7FF);
 
 // الثيم الفاتح الافتراضي للموقع.
@@ -27,11 +28,11 @@ ThemeData _buildTheme(Brightness brightness) {
   final ColorScheme scheme = isLight
       ? base.copyWith(
           primary: _brandBlue,
-          secondary: _brandSky,
+          secondary: _brandSkyReadableLight,
           surface: _brandSurface,
           onPrimary: const Color(0xFFFFFFFF),
         )
-      : base.copyWith(secondary: _brandSky);
+      : base.copyWith(secondary: _brandSkyReadableDark);
   final Color surfaceColor = isLight ? _brandSurface : scheme.surface;
   return ThemeData(
     useMaterial3: true,
