@@ -6,16 +6,24 @@ import 'package:fakhama_alayat/features/home/data/catalog_data.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/favorites_cubit.dart';
+
+import 'product_details_dialog.dart';
 
 // فتح نافذة المفضلة من أي مكان داخل التطبيق.
 void showFavoritesDialog(BuildContext context) {
   showDialog<void>(
     context: context,
     builder: (BuildContext dialogContext) {
-      // النافذة مسار جديد خارج شجرة الصفحة، فنمرر الكيوبت صراحة.
-      return BlocProvider<FavoritesCubit>.value(
-        value: context.read<FavoritesCubit>(),
+      // النافذة مسار جديد خارج شجرة الصفحة، فنمرر الكيوبتات صراحة.
+      return MultiBlocProvider(
+        providers: <BlocProvider<dynamic>>[
+          BlocProvider<FavoritesCubit>.value(
+            value: context.read<FavoritesCubit>(),
+          ),
+          BlocProvider<CartCubit>.value(value: context.read<CartCubit>()),
+        ],
         child: const FavoritesDialog(),
       );
     },
@@ -52,6 +60,9 @@ class FavoritesDialog extends StatelessWidget {
                           subtitle: Text(
                             '${product.brand.arabicLabel} • ${product.category.arabicLabel}',
                           ),
+                          onTap: () {
+                            showProductDetails(context, product);
+                          },
                           trailing: IconButton(
                             tooltip: 'إزالة من المفضلة',
                             onPressed: () {

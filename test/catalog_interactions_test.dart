@@ -245,4 +245,36 @@ void main() {
 
     expect(find.text('بوكسر قطن رجالي'), findsOneWidget);
   });
+
+  testWidgets('الضغط على منتج في المفضلة يفتح تفاصيله', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await pumpHome(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('الكتالوج'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byTooltip('حفظ في المفضلة').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('حفظ في المفضلة').first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('المفضلة'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('بوكسر قطن رجالي'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('استفسر الآن'), findsOneWidget);
+  });
 }
