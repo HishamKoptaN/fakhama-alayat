@@ -7,10 +7,20 @@ import 'package:fakhama_alayat/core/utils/contact_actions.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
 
 import 'cart_items_view.dart';
+import 'cart_note_field.dart';
 
 // ورقة السلة السفلية على الموبايل.
-class CartSheet extends StatelessWidget {
+class CartSheet extends StatefulWidget {
   const CartSheet({super.key});
+
+  @override
+  State<CartSheet> createState() {
+    return _CartSheetState();
+  }
+}
+
+class _CartSheetState extends State<CartSheet> {
+  String _note = '';
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +57,12 @@ class CartSheet extends StatelessWidget {
               Flexible(
                 child: SingleChildScrollView(child: CartItemsView(items: items)),
               ),
+              SizedBox(height: 8.h),
+              CartNoteField(
+                onChanged: (String value) {
+                  _note = value;
+                },
+              ),
               SizedBox(height: 12.h),
               Row(
                 children: <Widget>[
@@ -62,7 +78,9 @@ class CartSheet extends StatelessWidget {
                     onPressed: items.isEmpty
                         ? null
                         : () {
-                            openWhatsApp(message: cartOrderMessage(items));
+                            openWhatsApp(
+                              message: cartOrderMessage(items, note: _note),
+                            );
                           },
                     icon: const FaIcon(FontAwesomeIcons.whatsapp),
                     label: const Text('أرسل الطلب'),
