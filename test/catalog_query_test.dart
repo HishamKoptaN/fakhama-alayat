@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fakhama_alayat/features/home/data/catalog_data.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
+import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
 
@@ -34,6 +36,13 @@ void main() {
     expect(productLink.queryParameters['brand'], 'dice');
     expect(CatalogQuery.readProductId(productLink), 'cottonil-men-boxer');
     expect(CatalogQuery.readProductId(base), isNull);
+  });
+
+  test('رسالة الاستفسار تضم رابط المنتج', () {
+    final StoreProduct product = catalogProducts.first;
+    final String message = productInquiryMessage(product);
+    expect(message, contains(product.name));
+    expect(message, contains('product=${product.id}'));
   });
 
   test('hasFilters يتحقق من وجود أي فلتر', () {

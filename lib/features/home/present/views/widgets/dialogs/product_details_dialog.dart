@@ -8,6 +8,7 @@ import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
 
 import '../cards/category_icon.dart';
 import '../cards/product_image.dart';
@@ -86,7 +87,7 @@ class ProductDetailsDialog extends StatelessWidget {
         ),
         FilledButton.icon(
           onPressed: () {
-            openWhatsApp(message: product.inquiryMessage);
+            openWhatsApp(message: productInquiryMessage(product));
           },
           icon: const FaIcon(FontAwesomeIcons.whatsapp),
           label: const Text('استفسر الآن'),

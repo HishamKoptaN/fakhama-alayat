@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:fakhama_alayat/core/utils/contact_actions.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
+import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
 
 // أزرار بطاقة المنتج: التفاصيل والاستفسار عبر واتساب.
 class ProductCardActions extends StatelessWidget {
@@ -29,7 +30,7 @@ class ProductCardActions extends StatelessWidget {
         Expanded(
           child: OutlinedButton(
             onPressed: () {
-              openWhatsApp(message: product.inquiryMessage);
+              openWhatsApp(message: productInquiryMessage(product));
             },
             child: const FittedBox(fit: .scaleDown, child: Text('استفسر')),
           ),
