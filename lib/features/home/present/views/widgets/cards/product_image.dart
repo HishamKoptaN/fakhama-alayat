@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:fakhama_alayat/config/brand_gradient.dart';
+import 'package:fakhama_alayat/core/utils/image_url.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 
@@ -23,7 +24,7 @@ class ProductImage extends StatelessWidget {
     final String? imageUrl = product.imageUrl;
     if (imageUrl != null && imageUrl.isNotEmpty) {
       return CachedNetworkImage(
-        imageUrl: imageUrl,
+        imageUrl: optimizedImageUrl(imageUrl),
         height: height.h,
         width: double.infinity,
         fit: BoxFit.cover,
