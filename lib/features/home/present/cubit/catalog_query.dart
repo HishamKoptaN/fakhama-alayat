@@ -1,5 +1,6 @@
 import '../../domain/entities/store_brand.dart';
 import '../../domain/entities/store_category.dart';
+import '../../domain/entities/store_product.dart';
 import 'catalog_cubit.dart';
 
 // قراءة وكتابة فلاتر الكتالوج في رابط الصفحة: brand وcategory وq.
@@ -108,4 +109,10 @@ class CatalogQuery {
     }
     return null;
   }
+}
+
+// رسالة استفسار عن منتج مع رابط مباشر له على الصفحة الحالية.
+String productInquiryMessage(StoreProduct product) {
+  final Uri link = CatalogQuery.writeProductId(Uri.base, product.id);
+  return '${product.inquiryMessage}\n$link';
 }
