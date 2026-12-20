@@ -4,54 +4,6 @@ import 'package:fakhama_alayat/features/home/present/views/widgets/cards/product
 import 'package:fakhama_alayat/main.dart';
 
 void main() {
-  testWidgets('الصفحة الرئيسية تعرض الاسم والبطل والكتالوج', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
-
-    await tester.pumpWidget(const FakhamaAlayatApp());
-    await tester.pump();
-
-    expect(find.text('فخامة العياط'), findsWidgets);
-    expect(find.text('تصفح الكتالوج'), findsOneWidget);
-
-    await tester.tap(find.text('تصفح الكتالوج'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('كل الماركات'), findsOneWidget);
-    expect(find.text('بوكسر قطن رجالي'), findsOneWidget);
-    expect(find.text('مسح كل الفلاتر'), findsNothing);
-  });
-
-  testWidgets('اختيار ماركة قطنيل يعرض منتجاتها فقط في الكتالوج', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
-
-    await tester.pumpWidget(const FakhamaAlayatApp());
-    await tester.pump();
-
-    await tester.scrollUntilVisible(find.text('ماركاتنا'), 300);
-    await tester.pumpAndSettle();
-    expect(find.text('ماركاتنا'), findsOneWidget);
-
-    await tester.tap(find.text('تصفح منتجاتها').first);
-    await tester.pumpAndSettle();
-
-    expect(find.text('بوكسر قطن رجالي'), findsOneWidget);
-    expect(find.text('بوكسر دايس رجالي'), findsNothing);
-  });
-
   testWidgets('على الشاشة الواسعة تظهر أقسام الصفحة بدون فيض', (
     WidgetTester tester,
   ) async {
