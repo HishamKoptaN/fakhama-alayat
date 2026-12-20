@@ -369,4 +369,34 @@ void main() {
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(find.byType(BottomSheet), findsNothing);
   });
+
+  testWidgets('مسح السلة يفرغها من النافذة', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await pumpHome(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('الكتالوج'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('التفاصيل').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('التفاصيل').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('أضف للسلة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إغلاق'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('السلة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('مسح السلة'), findsOneWidget);
+    await tester.tap(find.text('مسح السلة'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('السلة فارغة'), findsOneWidget);
+  });
 }
