@@ -80,4 +80,22 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('البحث يتجاهل صيغة الهمزة في أسماء المنتجات', (
+    WidgetTester tester,
+  ) async {
+    await pumpHome(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('الكتالوج'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'اطفال');
+    await tester.pumpAndSettle();
+
+    expect(find.text('طقم أطفال قطن داخلي'), findsOneWidget);
+  });
 }
