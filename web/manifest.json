@@ -8,6 +8,20 @@
     "description": "متجر ملابس داخلية وبيتي في العياط، الجيزة: قطنيل ودايس وكالفن كلاين.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
+    "shortcuts": [
+        {
+            "name": "قطنيل",
+            "url": "/?brand=cottonil"
+        },
+        {
+            "name": "دايس",
+            "url": "/?brand=dice"
+        },
+        {
+            "name": "كالفن كلاين",
+            "url": "/?brand=calvinKlein"
+        }
+    ],
     "icons": [
         {
             "src": "icons/Icon-192.png",
