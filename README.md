@@ -63,6 +63,11 @@ flutter build web --release
   وتُستبدل بمنتجات المحل الفعلية وأسعارها وصورها لاحقاً.
   الأسعار الحالية مؤقتة للمعاينة، وحقل السعر اختياري.
 
+## لقطات الشاشة
+
+- `docs/screenshots/desktop.png` — الواجهة في الوضع الفاتح.
+- `docs/screenshots/desktop-dark.png` — الواجهة في الوضع الداكن.
+
 ## التحقق
 
 ```powershell
