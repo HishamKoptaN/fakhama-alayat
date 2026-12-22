@@ -1,35 +1,15 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fakhama_alayat/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'test_helpers.dart';
 
 void main() {
-  testWidgets('زر الاستفسار في بطاقة المنتج يفتح رابطاً خارجياً', (
+  testWidgets('زر الإضافة في بطاقة المنتج يضيف إلى السلة', (
     WidgetTester tester,
   ) async {
-    const MethodChannel channel = MethodChannel(
-      'plugins.flutter.io/url_launcher',
-    );
-    final List<MethodCall> calls = <MethodCall>[];
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, (MethodCall call) async {
-          calls.add(call);
-          return true;
-        });
-    addTearDown(() {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, null);
-    });
-
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
-
-    await tester.pumpWidget(const FakhamaAlayatApp());
-    await tester.pump();
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await pumpHome(tester);
 
     await tester.scrollUntilVisible(
       find.text('الكتالوج'),
@@ -38,15 +18,17 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('استفسر').first);
+    await tester.ensureVisible(find.text('أضف').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('استفسر').first);
+    await tester.tap(find.text('أضف').first);
     await tester.pumpAndSettle();
 
-    expect(calls, isNotEmpty);
-    expect(
-      calls.first.arguments.toString(),
-      anyOf(contains('wa.me'), contains('facebook.com')),
-    );
+    expect(find.text('أُضيف المنتج إلى السلة'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('السلة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('سلة الطلبات'), findsOneWidget);
+    expect(find.text('بوكسر قطن رجالي'), findsWidgets);
   });
 }
