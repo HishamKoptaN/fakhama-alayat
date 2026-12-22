@@ -22,4 +22,46 @@ void main() {
 
     expect(opened, isFalse);
   });
+
+  test('واتساب بدون رقم حقيقي يفتح فيسبوك', () async {
+    const MethodChannel channel = MethodChannel(
+      'plugins.flutter.io/url_launcher',
+    );
+    final List<MethodCall> calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (MethodCall call) async {
+          calls.add(call);
+          return true;
+        });
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    await openWhatsApp();
+
+    expect(calls, hasLength(1));
+    expect(calls.single.arguments.toString(), contains('facebook.com'));
+  });
+
+  test('الهاتف بدون رقم حقيقي يفتح فيسبوك', () async {
+    const MethodChannel channel = MethodChannel(
+      'plugins.flutter.io/url_launcher',
+    );
+    final List<MethodCall> calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (MethodCall call) async {
+          calls.add(call);
+          return true;
+        });
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    await openPhone();
+
+    expect(calls, hasLength(1));
+    expect(calls.single.arguments.toString(), contains('facebook.com'));
+  });
 }
