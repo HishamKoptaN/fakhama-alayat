@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/catalog_cubit.dart';
 
+import '../dialogs/size_guide_dialog.dart';
+
 import 'catalog_filters.dart';
 import 'catalog_sort_field.dart';
 import 'product_grid.dart';
@@ -43,6 +45,7 @@ class CatalogSection extends StatelessWidget {
               sort: state.sort,
               onChanged: context.read<CatalogCubit>().sortBy,
             ),
+            const SizeGuideButton(),
           ],
         ),
         SizedBox(height: 4.h),
