@@ -99,8 +99,12 @@ num? cartTotal(Map<String, int> items) {
   return total;
 }
 
-// رسالة طلب واتساب من محتوى السلة الحالي مع ملاحظة اختيارية.
-String cartOrderMessage(Map<String, int> items, {String note = ''}) {
+// رسالة طلب واتساب من محتوى السلة الحالي مع ملاحظة ورابط الموقع إن توفروا.
+String cartOrderMessage(
+  Map<String, int> items, {
+  String note = '',
+  Uri? siteUri,
+}) {
   final StringBuffer buffer = StringBuffer('أهلاً فخامة العياط، عايز أطلب:\n');
   int index = 1;
   for (final MapEntry<String, int> entry in items.entries) {
@@ -118,5 +122,18 @@ String cartOrderMessage(Map<String, int> items, {String note = ''}) {
   if (total != null) {
     buffer.writeln('الإجمالي التقديري: ${total.toStringAsFixed(0)} جنيه');
   }
+  final Uri? page = siteUri ?? _webPageUri();
+  if (page != null) {
+    buffer.writeln('من الموقع: ${page.origin}');
+  }
   return buffer.toString().trimRight();
+}
+
+// رابط الصفحة الحالي إن كان موقع ويب وليس مسار ملف.
+Uri? _webPageUri() {
+  final Uri base = Uri.base;
+  if (base.scheme != 'http' && base.scheme != 'https') {
+    return null;
+  }
+  return base;
 }
