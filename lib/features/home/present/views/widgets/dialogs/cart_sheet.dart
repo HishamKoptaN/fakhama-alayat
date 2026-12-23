@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import 'package:fakhama_alayat/core/utils/contact_actions.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
 
+import 'cart_actions_bar.dart';
 import 'cart_items_view.dart';
 import 'cart_note_field.dart';
 
@@ -64,32 +63,7 @@ class _CartSheetState extends State<CartSheet> {
                 },
               ),
               SizedBox(height: 12.h),
-              Wrap(
-                alignment: .spaceBetween,
-                crossAxisAlignment: .center,
-                spacing: 8.w,
-                runSpacing: 8.h,
-                children: <Widget>[
-                  if (items.isNotEmpty)
-                    TextButton(
-                      onPressed: () {
-                        context.read<CartCubit>().clear();
-                      },
-                      child: const Text('مسح السلة'),
-                    ),
-                  FilledButton.icon(
-                    onPressed: items.isEmpty
-                        ? null
-                        : () {
-                            openWhatsApp(
-                              message: cartOrderMessage(items, note: _note),
-                            );
-                          },
-                    icon: const FaIcon(FontAwesomeIcons.whatsapp),
-                    label: const Text('أرسل الطلب'),
-                  ),
-                ],
-              ),
+              CartActionsBar(items: items, note: _note),
             ],
           ),
         );

@@ -50,6 +50,14 @@ void main() {
     expect(message, contains('ملاحظة: مصر'));
   });
 
+  test('رسالة الطلب تضم رابط الموقع عند توفره', () {
+    final String message = cartOrderMessage(
+      <String, int>{'cottonil-men-boxer': 1},
+      siteUri: Uri.parse('https://fakhama-alayat-dev.web.app/catalog'),
+    );
+    expect(message, contains('من الموقع: https://fakhama-alayat-dev.web.app'));
+  });
+
   test('إجمالي السلة يُحسب عند توفر الأسعار', () {
     expect(cartTotal(<String, int>{'cottonil-men-boxer': 2}), 150);
     expect(
