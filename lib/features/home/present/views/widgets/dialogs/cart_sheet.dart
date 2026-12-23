@@ -64,7 +64,11 @@ class _CartSheetState extends State<CartSheet> {
                 },
               ),
               SizedBox(height: 12.h),
-              Row(
+              Wrap(
+                alignment: .spaceBetween,
+                crossAxisAlignment: .center,
+                spacing: 8.w,
+                runSpacing: 8.h,
                 children: <Widget>[
                   if (items.isNotEmpty)
                     TextButton(
@@ -73,7 +77,6 @@ class _CartSheetState extends State<CartSheet> {
                       },
                       child: const Text('مسح السلة'),
                     ),
-                  const Spacer(),
                   FilledButton.icon(
                     onPressed: items.isEmpty
                         ? null

@@ -85,5 +85,14 @@ void main() {
     await tester.tap(find.text('التفاصيل').first);
     await tester.pumpAndSettle();
     expect(find.text('استفسر الآن'), findsOneWidget);
+
+    // السلة ببند واحد.
+    await tester.tap(find.text('أضف للسلة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إغلاق'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('السلة'));
+    await tester.pumpAndSettle();
+    expect(find.text('الكمية: 1'), findsOneWidget);
   });
 }

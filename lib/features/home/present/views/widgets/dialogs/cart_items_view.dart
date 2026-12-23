@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -54,33 +55,40 @@ class CartTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final StoreProduct? product = productById(productId);
     final CartCubit cubit = context.read<CartCubit>();
-    return ListTile(
-      contentPadding: .zero,
-      title: Text(product?.name ?? productId),
-      subtitle: Text('الكمية: $quantity'),
-      trailing: Row(
-        mainAxisSize: .min,
+    return Padding(
+      padding: EdgeInsetsDirectional.only(bottom: 4.h),
+      child: Column(
+        crossAxisAlignment: .start,
         children: <Widget>[
-          IconButton(
-            tooltip: 'تقليل',
-            onPressed: () {
-              cubit.decrement(productId);
-            },
-            icon: const FaIcon(FontAwesomeIcons.minus),
+          Text(
+            product?.name ?? productId,
+            style: Theme.of(context).textTheme.titleSmall,
           ),
-          IconButton(
-            tooltip: 'زيادة',
-            onPressed: () {
-              cubit.add(productId);
-            },
-            icon: const FaIcon(FontAwesomeIcons.plus),
-          ),
-          IconButton(
-            tooltip: 'إزالة',
-            onPressed: () {
-              cubit.remove(productId);
-            },
-            icon: const FaIcon(FontAwesomeIcons.trashCan),
+          Row(
+            children: <Widget>[
+              Expanded(child: Text('الكمية: $quantity')),
+              IconButton(
+                tooltip: 'تقليل',
+                onPressed: () {
+                  cubit.decrement(productId);
+                },
+                icon: const FaIcon(FontAwesomeIcons.minus),
+              ),
+              IconButton(
+                tooltip: 'زيادة',
+                onPressed: () {
+                  cubit.add(productId);
+                },
+                icon: const FaIcon(FontAwesomeIcons.plus),
+              ),
+              IconButton(
+                tooltip: 'إزالة',
+                onPressed: () {
+                  cubit.remove(productId);
+                },
+                icon: const FaIcon(FontAwesomeIcons.trashCan),
+              ),
+            ],
           ),
         ],
       ),
