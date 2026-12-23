@@ -3,17 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import 'package:fakhama_alayat/core/utils/contact_actions.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_brand.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_category.dart';
 import 'package:fakhama_alayat/features/home/domain/entities/store_product.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
-import 'package:fakhama_alayat/features/home/present/cubit/catalog_query.dart';
 
 import '../cards/category_icon.dart';
 import '../cards/product_image.dart';
-import 'add_to_cart_button.dart';
-import 'product_share_button.dart';
+import 'product_details_actions.dart';
 
 // فتح نافذة تفاصيل منتج واحد.
 void showProductDetails(BuildContext context, StoreProduct product) {
@@ -81,23 +78,7 @@ class ProductDetailsDialog extends StatelessWidget {
           ],
         ),
       ),
-      actions: <Widget>[
-        ProductShareButton(productId: product.id),
-        AddToCartButton(productId: product.id),
-        TextButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          child: const Text('إغلاق'),
-        ),
-        FilledButton.icon(
-          onPressed: () {
-            openWhatsApp(message: productInquiryMessage(product));
-          },
-          icon: const FaIcon(FontAwesomeIcons.whatsapp),
-          label: const Text('استفسر الآن'),
-        ),
-      ],
+      actions: <Widget>[ProductDetailsActions(product: product)],
     );
   }
 }
