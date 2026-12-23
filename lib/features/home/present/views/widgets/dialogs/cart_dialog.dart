@@ -1,42 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import 'package:fakhama_alayat/core/utils/contact_actions.dart';
 import 'package:fakhama_alayat/features/home/present/cubit/cart_cubit.dart';
 
+import 'cart_actions_bar.dart';
 import 'cart_items_view.dart';
 import 'cart_note_field.dart';
-import 'cart_sheet.dart';
-
-// فتح السلة: ورقة سفلية على الموبايل وحوار على الشاشات الواسعة.
-void showCartDialog(BuildContext context) {
-  final CartCubit cubit = context.read<CartCubit>();
-  if (MediaQuery.sizeOf(context).width < 600) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (BuildContext sheetContext) {
-        return BlocProvider<CartCubit>.value(
-          value: cubit,
-          child: const CartSheet(),
-        );
-      },
-    );
-    return;
-  }
-  showDialog<void>(
-    context: context,
-    builder: (BuildContext dialogContext) {
-      // النافذة مسار جديد خارج شجرة الصفحة، فنمرر الكيوبت صراحة.
-      return BlocProvider<CartCubit>.value(
-        value: cubit,
-        child: const CartDialog(),
-      );
-    },
-  );
-}
 
 // حوار السلة على الشاشات الواسعة.
 class CartDialog extends StatefulWidget {
@@ -71,6 +41,8 @@ class _CartDialogState extends State<CartDialog> {
                       _note = value;
                     },
                   ),
+                  SizedBox(height: 8.h),
+                  CartActionsBar(items: items, note: _note),
                 ],
               ),
             ),
@@ -81,24 +53,6 @@ class _CartDialogState extends State<CartDialog> {
                 Navigator.of(context).pop();
               },
               child: const Text('إغلاق'),
-            ),
-            if (items.isNotEmpty)
-              TextButton(
-                onPressed: () {
-                  context.read<CartCubit>().clear();
-                },
-                child: const Text('مسح السلة'),
-              ),
-            FilledButton.icon(
-              onPressed: items.isEmpty
-                  ? null
-                  : () {
-                      openWhatsApp(
-                        message: cartOrderMessage(items, note: _note),
-                      );
-                    },
-              icon: const FaIcon(FontAwesomeIcons.whatsapp),
-              label: const Text('أرسل الطلب'),
             ),
           ],
         );
