@@ -72,5 +72,18 @@ void main() {
     expect(find.textContaining('لا توجد منتجات محفوظة'), findsOneWidget);
     await tester.tap(find.text('إغلاق'));
     await tester.pumpAndSettle();
+
+    // تفاصيل المنتج.
+    await tester.scrollUntilVisible(
+      find.text('بوكسر قطن رجالي'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('التفاصيل').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('التفاصيل').first);
+    await tester.pumpAndSettle();
+    expect(find.text('استفسر الآن'), findsOneWidget);
   });
 }
