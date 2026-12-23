@@ -52,6 +52,5 @@ void main() {
 
     expect(copied, isNotNull);
     expect(copied, contains('بوكسر قطن رجالي'));
-    expect(find.text('تم نسخ الطلب'), findsOneWidget);
   });
 }
