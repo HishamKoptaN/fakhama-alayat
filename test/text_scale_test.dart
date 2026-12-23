@@ -66,10 +66,21 @@ void main() {
     await tester.tapAt(const Offset(195, 20));
     await tester.pumpAndSettle();
 
-    // المفضلة الفارغة.
+    // حفظ منتج في المفضلة ثم عرضها.
+    await tester.scrollUntilVisible(
+      find.text('بوكسر قطن رجالي'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byTooltip('حفظ في المفضلة').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('حفظ في المفضلة').first);
+    await tester.pumpAndSettle();
+
     await tester.tap(find.byTooltip('المفضلة'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('لا توجد منتجات محفوظة'), findsOneWidget);
+    expect(find.text('بوكسر قطن رجالي'), findsWidgets);
     await tester.tap(find.text('إغلاق'));
     await tester.pumpAndSettle();
 
