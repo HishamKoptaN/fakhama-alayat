@@ -41,5 +41,11 @@ void main() {
 
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(find.byType(BottomSheet), findsNothing);
+
+    expect(find.text('مسح السلة'), findsOneWidget);
+    await tester.tap(find.text('مسح السلة'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('السلة فارغة'), findsOneWidget);
   });
 }
