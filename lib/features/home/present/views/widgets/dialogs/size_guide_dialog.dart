@@ -47,22 +47,24 @@ class SizeGuideDialog extends StatelessWidget {
       title: const Text('دليل المقاسات'),
       content: SizedBox(
         width: 360,
-        child: Column(
-          mainAxisSize: .min,
-          crossAxisAlignment: .start,
-          children: <Widget>[
-            for (final String tip in _tips) ...<Widget>[
-              Row(
-                crossAxisAlignment: .start,
-                children: <Widget>[
-                  const FaIcon(FontAwesomeIcons.ruler, size: 14),
-                  SizedBox(width: 8.w),
-                  Expanded(child: Text(tip, style: textTheme.bodyMedium)),
-                ],
-              ),
-              SizedBox(height: 8.h),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: .min,
+            crossAxisAlignment: .start,
+            children: <Widget>[
+              for (final String tip in _tips) ...<Widget>[
+                Row(
+                  crossAxisAlignment: .start,
+                  children: <Widget>[
+                    const FaIcon(FontAwesomeIcons.ruler, size: 14),
+                    SizedBox(width: 8.w),
+                    Expanded(child: Text(tip, style: textTheme.bodyMedium)),
+                  ],
+                ),
+                SizedBox(height: 8.h),
+              ],
             ],
-          ],
+          ),
         ),
       ),
       actions: <Widget>[
