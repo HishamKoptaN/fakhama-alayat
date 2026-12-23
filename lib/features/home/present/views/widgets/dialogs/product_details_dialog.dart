@@ -40,41 +40,46 @@ class ProductDetailsDialog extends StatelessWidget {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     return AlertDialog(
       title: Text(product.name, style: textTheme.titleLarge),
-      content: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .start,
-        children: <Widget>[
-          ProductImage(product: product, height: 140),
-          SizedBox(height: 10.h),
-          Row(
-            children: <Widget>[
-              FaIcon(iconForCategory(product.category), color: scheme.primary),
-              SizedBox(width: 8.w),
-              Expanded(
-                child: Text(
-                  '${product.brand.arabicLabel} (${product.brand.latinLabel})',
-                  maxLines: 1,
-                  overflow: .ellipsis,
-                  style: textTheme.titleMedium,
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: .min,
+          crossAxisAlignment: .start,
+          children: <Widget>[
+            ProductImage(product: product, height: 140),
+            SizedBox(height: 10.h),
+            Row(
+              children: <Widget>[
+                FaIcon(
+                  iconForCategory(product.category),
+                  color: scheme.primary,
                 ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            'القسم: ${product.category.arabicLabel}',
-            style: textTheme.bodyLarge,
-          ),
-          SizedBox(height: 6.h),
-          Text('المقاسات: ${product.sizes}', style: textTheme.bodyLarge),
-          SizedBox(height: 6.h),
-          Text(
-            product.priceLabel ?? 'السعر والتوافر يُستفسران من المحل.',
-            style: textTheme.bodyLarge?.copyWith(color: scheme.secondary),
-          ),
-          SizedBox(height: 10.h),
-          Text(product.description, style: textTheme.bodyMedium),
-        ],
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: Text(
+                    '${product.brand.arabicLabel} (${product.brand.latinLabel})',
+                    maxLines: 1,
+                    overflow: .ellipsis,
+                    style: textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 10.h),
+            Text(
+              'القسم: ${product.category.arabicLabel}',
+              style: textTheme.bodyLarge,
+            ),
+            SizedBox(height: 6.h),
+            Text('المقاسات: ${product.sizes}', style: textTheme.bodyLarge),
+            SizedBox(height: 6.h),
+            Text(
+              product.priceLabel ?? 'السعر والتوافر يُستفسران من المحل.',
+              style: textTheme.bodyLarge?.copyWith(color: scheme.secondary),
+            ),
+            SizedBox(height: 10.h),
+            Text(product.description, style: textTheme.bodyMedium),
+          ],
+        ),
       ),
       actions: <Widget>[
         ProductShareButton(productId: product.id),
