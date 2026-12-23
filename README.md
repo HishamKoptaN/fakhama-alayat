@@ -1,5 +1,7 @@
 # فخامة العياط — الموقع الرسمي
 
+[![Flutter CI](https://github.com/HishamKoptaN/fakhama-alayat/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/HishamKoptaN/fakhama-alayat/actions/workflows/flutter-ci.yml)
+
 موقع متجر «فخامة العياط» للملابس الداخلية والبيتي في العياط، الجيزة،
 ويمثل ماركات قطنيل ودايس وكالفن كلاين كما تظهر في لوجو صفحة فيسبوك الرسمية للمحل.
 التحليل التفصيلي لصفحة فيسبوك موجود في `docs/facebook-analysis.md`.
